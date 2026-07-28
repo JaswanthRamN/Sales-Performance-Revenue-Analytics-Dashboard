@@ -1,0 +1,8 @@
+rfm_segment,customer_count,avg_recency,avg_frequency,avg_monetary,total_revenue,pct_of_customers,pct_of_revenue
+Loyal,1194,112.49,9.97,10629.33,12691419.77,26.5,31.3
+Champions,608,27.05,10.81,15145.38,9208391.61,13.5,22.7
+Potential Loyal,733,55.71,7.13,8392.91,6152003.57,16.3,15.2
+Lost,949,258.98,4.81,5555.29,5271967.52,21.1,13.0
+New Customers,521,30.34,5.38,6355.86,3311400.5,11.6,8.2
+At Risk,344,202.82,7.38,8839.92,3040931.49,7.6,7.5
+Needs Attention,156,87.96,4.12,5383.25,839786.71,3.5,2.1
