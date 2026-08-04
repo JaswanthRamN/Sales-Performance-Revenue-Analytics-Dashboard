@@ -1,0 +1,138 @@
+// -----------------------------------------------------------------------------
+// Model prerequisites
+// -----------------------------------------------------------------------------
+// 1. Create a Date table and mark Date[Date] as the model date column.
+// 2. Active relationship: Date[Date] -> orders[order_date].
+// 3. Inactive relationship: Date[Date] -> returns[return_date].
+// 4. Relationships from orders to order_items and from products to order_items
+//    must allow dimensions to filter the sales fact rows.
+
+Date =
+VAR MinimumOrderDate =
+    DATE ( YEAR ( MINX ( ALL ( 'orders' ), 'orders'[order_date] ) ), 1, 1 )
+VAR MaximumOrderDate =
+    DATE ( YEAR ( MAXX ( ALL ( 'orders' ), 'orders'[order_date] ) ), 12, 31 )
+RETURN
+    ADDCOLUMNS (
+        CALENDAR ( MinimumOrderDate, MaximumOrderDate ),
+        "Year", YEAR ( [Date] ),
+        "Quarter", "Q" & FORMAT ( QUARTER ( [Date] ), "0" ),
+        "Month Number", MONTH ( [Date] ),
+        "Month", FORMAT ( [Date], "MMM" ),
+        "Month Year", FORMAT ( [Date], "MMM yyyy" ),
+        "Month Start", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ),
+        "Year Month Sort", YEAR ( [Date] ) * 100 + MONTH ( [Date] )
+    )
+
+Gross Revenue =
+CALCULATE (
+    SUM ( 'order_items'[line_total] ),
+    KEEPFILTERS ( 'orders'[order_status] IN { "Completed", "Shipped" } )
+)
+
+Order Discounts =
+CALCULATE (
+    SUM ( 'orders'[discount_amount] ),
+    KEEPFILTERS ( 'orders'[order_status] IN { "Completed", "Shipped" } )
+)
+
+Processed Refunds =
+CALCULATE (
+    SUM ( 'returns'[refund_amount] ),
+    KEEPFILTERS ( 'returns'[refund_status] = "Processed" ),
+    USERELATIONSHIP ( 'Date'[Date], 'returns'[return_date] ),
+    CROSSFILTER ( 'Date'[Date], 'orders'[order_date], NONE )
+)
+
+Net Revenue =
+[Gross Revenue] - [Order Discounts] - [Processed Refunds]
+
+Revenue Before Refunds =
+[Gross Revenue] - [Order Discounts]
+
+Gross Profit Before Adjustments =
+CALCULATE (
+    SUMX (
+        'order_items',
+        'order_items'[line_total]
+            - 'order_items'[quantity] * RELATED ( 'products'[unit_cost] )
+    ),
+    KEEPFILTERS ( 'orders'[order_status] IN { "Completed", "Shipped" } )
+)
+
+Gross Profit after adjustments =
+[Gross Profit Before Adjustments] - [Order Discounts] - [Processed Refunds]
+
+Gross Margin % =
+DIVIDE ( [Gross Profit after adjustments], [Net Revenue] )
+
+Revenue Orders =
+CALCULATE (
+    DISTINCTCOUNT ( 'orders'[order_id] ),
+    KEEPFILTERS ( 'orders'[order_status] IN { "Completed", "Shipped" } )
+)
+
+Units Sold =
+CALCULATE (
+    SUM ( 'order_items'[quantity] ),
+    KEEPFILTERS ( 'orders'[order_status] IN { "Completed", "Shipped" } )
+)
+
+Average Order Value =
+DIVIDE ( [Revenue Before Refunds], [Revenue Orders] )
+
+Net Revenue PY =
+CALCULATE ( [Net Revenue], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+Net Revenue YoY % =
+DIVIDE ( [Net Revenue] - [Net Revenue PY], [Net Revenue PY] )
+
+Gross Profit PY =
+CALCULATE (
+    [Gross Profit after adjustments],
+    SAMEPERIODLASTYEAR ( 'Date'[Date] )
+)
+
+Gross Profit YoY % =
+DIVIDE (
+    [Gross Profit after adjustments] - [Gross Profit PY],
+    [Gross Profit PY]
+)
+
+Gross Margin PY =
+CALCULATE ( [Gross Margin %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+Gross Margin YoY pp =
+( [Gross Margin %] - [Gross Margin PY] ) * 100
+
+Revenue Orders PY =
+CALCULATE ( [Revenue Orders], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+Revenue Orders YoY % =
+DIVIDE ( [Revenue Orders] - [Revenue Orders PY], [Revenue Orders PY] )
+
+Average Order Value PY =
+CALCULATE ( [Average Order Value], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+Average Order Value YoY % =
+DIVIDE (
+    [Average Order Value] - [Average Order Value PY],
+    [Average Order Value PY]
+)
+
+Refund Impact % =
+DIVIDE ( [Processed Refunds], [Gross Revenue] )
+
+Revenue Share % =
+DIVIDE (
+    [Revenue Before Refunds],
+    CALCULATE ( [Revenue Before Refunds], ALLSELECTED () )
+)
+
+Selected Period Label =
+VAR FirstVisibleDate = MIN ( 'Date'[Date] )
+VAR LastVisibleDate = MAX ( 'Date'[Date] )
+RETURN
+    FORMAT ( FirstVisibleDate, "d MMM yyyy" )
+        & " - "
+        & FORMAT ( LastVisibleDate, "d MMM yyyy" )

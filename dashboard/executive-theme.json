@@ -1,0 +1,45 @@
+{
+  "name": "Executive Navy and Teal",
+  "dataColors": [
+    "#2F6BFF",
+    "#0F8B8D",
+    "#F59E0B",
+    "#7C3AED",
+    "#D64550",
+    "#64748B",
+    "#38A3A5",
+    "#8B5CF6"
+  ],
+  "background": "#F5F7FA",
+  "foreground": "#172033",
+  "tableAccent": "#0F8B8D",
+  "good": "#16803A",
+  "neutral": "#F59E0B",
+  "bad": "#D64550",
+  "maximum": "#12304A",
+  "center": "#667085",
+  "minimum": "#E8EEF5",
+  "null": "#C7CED8",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#172033"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#172033"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#172033"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#667085"
+    }
+  }
+}
