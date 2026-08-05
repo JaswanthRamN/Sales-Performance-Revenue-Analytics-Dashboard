@@ -1,0 +1,15 @@
+# Power BI Dashboard Assets
+
+This folder contains the implementation resources for the Executive Dashboard:
+
+- `Executive_Dashboard_Specification.md` — page layout, visual selections, formatting, filters, and navigation.
+- `Executive_Dashboard_Measures.dax` — reusable KPI and time-intelligence measures.
+- `executive-theme.json` — Power BI color and typography theme.
+
+## Quick start
+
+1. Import `executive-theme.json` from **View > Themes > Browse for themes** in Power BI Desktop.
+2. Create the Date table and measures from `Executive_Dashboard_Measures.dax`.
+3. Build the page using `Executive_Dashboard_Specification.md` as the layout guide.
+4. Validate Revenue, Orders, Profit, and AOV against the source database before publishing.
+
