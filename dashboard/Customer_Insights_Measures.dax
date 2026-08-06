@@ -1,0 +1,198 @@
+// -----------------------------------------------------------------------------
+// Customer Insights measures
+// -----------------------------------------------------------------------------
+// Prerequisites:
+// - Reuse the Date table and core revenue measures from
+//   Executive_Dashboard_Measures.dax.
+// - Active relationship: Date[Date] -> orders[order_date].
+// - Relationship: customers[customer_id] -> orders[customer_id].
+// - Import customer_churn.csv as customer_churn.
+// - Import cohort_retention.csv as cohort_retention.
+
+Purchasing Customers =
+CALCULATE (
+    DISTINCTCOUNT ( 'orders'[customer_id] ),
+    KEEPFILTERS ( 'orders'[order_status] IN { "Completed", "Shipped" } ),
+    KEEPFILTERS ( NOT ISBLANK ( 'orders'[customer_id] ) )
+)
+
+Purchasing Customers PY =
+CALCULATE (
+    [Purchasing Customers],
+    SAMEPERIODLASTYEAR ( 'Date'[Date] )
+)
+
+Customer Growth % =
+DIVIDE (
+    [Purchasing Customers] - [Purchasing Customers PY],
+    [Purchasing Customers PY]
+)
+
+New Customers =
+VAR PeriodStart = MIN ( 'Date'[Date] )
+VAR PeriodEnd = MAX ( 'Date'[Date] )
+VAR CurrentCustomers =
+    CALCULATETABLE (
+        VALUES ( 'orders'[customer_id] ),
+        KEEPFILTERS ( 'orders'[order_status] IN { "Completed", "Shipped" } ),
+        KEEPFILTERS ( NOT ISBLANK ( 'orders'[customer_id] ) )
+    )
+RETURN
+    COUNTROWS (
+        FILTER (
+            CurrentCustomers,
+            VAR FirstPurchaseDate =
+                CALCULATE (
+                    MIN ( 'orders'[order_date] ),
+                    REMOVEFILTERS ( 'Date' ),
+                    REMOVEFILTERS ( 'orders'[channel] ),
+                    REMOVEFILTERS ( 'orders'[marketplace] ),
+                    KEEPFILTERS (
+                        'orders'[order_status] IN { "Completed", "Shipped" }
+                    )
+                )
+            RETURN
+                NOT ISBLANK ( FirstPurchaseDate )
+                    && FirstPurchaseDate >= PeriodStart
+                    && FirstPurchaseDate <= PeriodEnd
+        )
+    )
+
+Returning Customers =
+MAX ( [Purchasing Customers] - [New Customers], 0 )
+
+New Customer % =
+DIVIDE ( [New Customers], [Purchasing Customers] )
+
+Returning Customer % =
+DIVIDE ( [Returning Customers], [Purchasing Customers] )
+
+Customer Revenue =
+[Revenue Before Refunds]
+
+Customer Orders =
+[Revenue Orders]
+
+Customer Average Order Value =
+DIVIDE ( [Customer Revenue], [Customer Orders] )
+
+Customer Last Purchase Date =
+CALCULATE (
+    MAX ( 'orders'[order_date] ),
+    KEEPFILTERS ( 'orders'[order_status] IN { "Completed", "Shipped" } )
+)
+
+Days Since Last Purchase =
+VAR LastPurchase = [Customer Last Purchase Date]
+VAR SnapshotDate = MAXX ( ALL ( 'orders' ), 'orders'[order_date] )
+RETURN
+    IF (
+        NOT ISBLANK ( LastPurchase ),
+        DATEDIFF ( LastPurchase, SnapshotDate, DAY )
+    )
+
+Customer Rank =
+RANKX (
+    ALLSELECTED ( 'customers'[customer_id] ),
+    [Customer Revenue],
+    ,
+    DESC,
+    DENSE
+)
+
+Repeat Buyers =
+VAR CustomerOrderCounts =
+    ADDCOLUMNS (
+        VALUES ( 'customers'[customer_id] ),
+        "@CustomerOrders",
+            CALCULATE (
+                DISTINCTCOUNT ( 'orders'[order_id] ),
+                REMOVEFILTERS ( 'Date' ),
+                KEEPFILTERS (
+                    'orders'[order_status] IN { "Completed", "Shipped" }
+                )
+            )
+    )
+RETURN
+    COUNTROWS (
+        FILTER ( CustomerOrderCounts, [@CustomerOrders] >= 2 )
+    )
+
+Lifetime Purchasing Customers =
+CALCULATE ( [Purchasing Customers], REMOVEFILTERS ( 'Date' ) )
+
+Repeat Purchase Rate =
+DIVIDE ( [Repeat Buyers], [Lifetime Purchasing Customers] )
+
+Retained Customers =
+VAR PeriodStart = MIN ( 'Date'[Date] )
+VAR PeriodEnd = MAX ( 'Date'[Date] )
+VAR PeriodDays = DATEDIFF ( PeriodStart, PeriodEnd, DAY ) + 1
+VAR PreviousStart = PeriodStart - PeriodDays
+VAR PreviousEnd = PeriodStart - 1
+VAR CurrentCustomers =
+    CALCULATETABLE (
+        VALUES ( 'orders'[customer_id] ),
+        REMOVEFILTERS ( 'Date' ),
+        DATESBETWEEN ( 'Date'[Date], PeriodStart, PeriodEnd ),
+        KEEPFILTERS ( 'orders'[order_status] IN { "Completed", "Shipped" } ),
+        KEEPFILTERS ( NOT ISBLANK ( 'orders'[customer_id] ) )
+    )
+VAR PreviousCustomers =
+    CALCULATETABLE (
+        VALUES ( 'orders'[customer_id] ),
+        REMOVEFILTERS ( 'Date' ),
+        DATESBETWEEN ( 'Date'[Date], PreviousStart, PreviousEnd ),
+        KEEPFILTERS ( 'orders'[order_status] IN { "Completed", "Shipped" } ),
+        KEEPFILTERS ( NOT ISBLANK ( 'orders'[customer_id] ) )
+    )
+RETURN
+    COUNTROWS ( INTERSECT ( PreviousCustomers, CurrentCustomers ) )
+
+Previous Period Customers =
+VAR PeriodStart = MIN ( 'Date'[Date] )
+VAR PeriodEnd = MAX ( 'Date'[Date] )
+VAR PeriodDays = DATEDIFF ( PeriodStart, PeriodEnd, DAY ) + 1
+VAR PreviousStart = PeriodStart - PeriodDays
+VAR PreviousEnd = PeriodStart - 1
+RETURN
+    CALCULATE (
+        DISTINCTCOUNT ( 'orders'[customer_id] ),
+        REMOVEFILTERS ( 'Date' ),
+        DATESBETWEEN ( 'Date'[Date], PreviousStart, PreviousEnd ),
+        KEEPFILTERS ( 'orders'[order_status] IN { "Completed", "Shipped" } ),
+        KEEPFILTERS ( NOT ISBLANK ( 'orders'[customer_id] ) )
+    )
+
+Retention Rate =
+DIVIDE ( [Retained Customers], [Previous Period Customers] )
+
+Period Churn Rate =
+IF ( NOT ISBLANK ( [Retention Rate] ), 1 - [Retention Rate] )
+
+Churn Snapshot Customers =
+DISTINCTCOUNT ( 'customer_churn'[customer_id] )
+
+Churned Customers 90-Day =
+CALCULATE (
+    DISTINCTCOUNT ( 'customer_churn'[customer_id] ),
+    KEEPFILTERS ( 'customer_churn'[churn_status] = "Churned" )
+)
+
+Active Customers 90-Day =
+CALCULATE (
+    DISTINCTCOUNT ( 'customer_churn'[customer_id] ),
+    KEEPFILTERS ( 'customer_churn'[churn_status] = "Active" )
+)
+
+90-Day Churn Rate =
+DIVIDE ( [Churned Customers 90-Day], [Churn Snapshot Customers] )
+
+Cohort Retention % =
+DIVIDE ( MAX ( 'cohort_retention'[retention_pct] ), 100 )
+
+Cohort Size =
+MAX ( 'cohort_retention'[cohort_size] )
+
+Cohort Retained Customers =
+MAX ( 'cohort_retention'[customers] )
