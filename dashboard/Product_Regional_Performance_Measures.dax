@@ -1,0 +1,256 @@
+// -----------------------------------------------------------------------------
+// Product and Regional Performance supporting measures
+// Requires the shared measures in Executive_Dashboard_Measures.dax.
+// -----------------------------------------------------------------------------
+
+Top N Products =
+DATATABLE (
+    "Top N", INTEGER,
+    { { 5 }, { 10 }, { 15 }, { 20 } }
+)
+
+Product Metric =
+DATATABLE (
+    "Product Metric", STRING,
+    { { "Revenue" }, { "Profit" }, { "Units" } }
+)
+
+Regional Metric =
+DATATABLE (
+    "Regional Metric", STRING,
+    { { "Revenue" }, { "Profit" }, { "Orders" }, { "Customers" } }
+)
+
+Selling Products =
+CALCULATE (
+    DISTINCTCOUNT ( 'order_items'[product_id] ),
+    KEEPFILTERS ( 'orders'[order_status] IN { "Completed", "Shipped" } )
+)
+
+Active Products =
+CALCULATE (
+    DISTINCTCOUNT ( 'products'[product_id] ),
+    KEEPFILTERS ( 'products'[is_active] = 1 )
+)
+
+Product Orders =
+CALCULATE (
+    DISTINCTCOUNT ( 'order_items'[order_id] ),
+    KEEPFILTERS ( 'orders'[order_status] IN { "Completed", "Shipped" } )
+)
+
+Revenue Before Refunds PY =
+CALCULATE (
+    [Revenue Before Refunds],
+    SAMEPERIODLASTYEAR ( 'Date'[Date] )
+)
+
+Revenue Before Refunds YoY % =
+DIVIDE (
+    [Revenue Before Refunds] - [Revenue Before Refunds PY],
+    [Revenue Before Refunds PY]
+)
+
+Product Revenue Share % =
+DIVIDE (
+    [Revenue Before Refunds],
+    CALCULATE (
+        [Revenue Before Refunds],
+        ALLSELECTED ( 'products'[product_id], 'products'[product_name] )
+    )
+)
+
+Product Profit Share % =
+DIVIDE (
+    [Gross Profit after adjustments],
+    CALCULATE (
+        [Gross Profit after adjustments],
+        ALLSELECTED ( 'products'[product_id], 'products'[product_name] )
+    )
+)
+
+Product Revenue Rank =
+RANKX (
+    ALLSELECTED ( 'products'[product_id], 'products'[product_name] ),
+    [Revenue Before Refunds],
+    ,
+    DESC,
+    DENSE
+)
+
+Product Profit Rank =
+RANKX (
+    ALLSELECTED ( 'products'[product_id], 'products'[product_name] ),
+    [Gross Profit after adjustments],
+    ,
+    DESC,
+    DENSE
+)
+
+Product Units Rank =
+RANKX (
+    ALLSELECTED ( 'products'[product_id], 'products'[product_name] ),
+    [Units Sold],
+    ,
+    DESC,
+    DENSE
+)
+
+Category Revenue Rank =
+RANKX (
+    ALLSELECTED ( 'products'[category] ),
+    [Revenue Before Refunds],
+    ,
+    DESC,
+    DENSE
+)
+
+Profit per Unit =
+DIVIDE ( [Gross Profit after adjustments], [Units Sold] )
+
+Show Top N Product =
+VAR SelectedTopN = SELECTEDVALUE ( 'Top N Products'[Top N], 10 )
+VAR SelectedMetric = SELECTEDVALUE ( 'Product Metric'[Product Metric], "Revenue" )
+VAR MetricRank =
+    SWITCH (
+        SelectedMetric,
+        "Profit", [Product Profit Rank],
+        "Units", [Product Units Rank],
+        [Product Revenue Rank]
+    )
+RETURN
+    IF ( MetricRank <= SelectedTopN, 1, 0 )
+
+Geographic Customers =
+CALCULATE (
+    DISTINCTCOUNT ( 'orders'[customer_id] ),
+    KEEPFILTERS ( 'orders'[order_status] IN { "Completed", "Shipped" } ),
+    KEEPFILTERS ( NOT ISBLANK ( 'orders'[customer_id] ) ),
+    KEEPFILTERS ( NOT ISBLANK ( 'customers'[region] ) )
+)
+
+Region Revenue Share % =
+DIVIDE (
+    [Net Revenue],
+    CALCULATE ( [Net Revenue], ALLSELECTED ( 'customers'[region] ) )
+)
+
+Region Profit Share % =
+DIVIDE (
+    [Gross Profit after adjustments],
+    CALCULATE (
+        [Gross Profit after adjustments],
+        ALLSELECTED ( 'customers'[region] )
+    )
+)
+
+Region Revenue Rank =
+RANKX (
+    ALLSELECTED ( 'customers'[region] ),
+    [Net Revenue],
+    ,
+    DESC,
+    DENSE
+)
+
+Region Profit Rank =
+RANKX (
+    ALLSELECTED ( 'customers'[region] ),
+    [Gross Profit after adjustments],
+    ,
+    DESC,
+    DENSE
+)
+
+State Revenue Share % =
+DIVIDE (
+    [Net Revenue],
+    CALCULATE (
+        [Net Revenue],
+        ALLSELECTED ( 'customers'[state] )
+    )
+)
+
+State Revenue Rank =
+RANKX (
+    ALLSELECTED ( 'customers'[state] ),
+    [Net Revenue],
+    ,
+    DESC,
+    DENSE
+)
+
+State Profit Rank =
+RANKX (
+    ALLSELECTED ( 'customers'[state] ),
+    [Gross Profit after adjustments],
+    ,
+    DESC,
+    DENSE
+)
+
+State Orders Rank =
+RANKX (
+    ALLSELECTED ( 'customers'[state] ),
+    [Revenue Orders],
+    ,
+    DESC,
+    DENSE
+)
+
+State Customers Rank =
+RANKX (
+    ALLSELECTED ( 'customers'[state] ),
+    [Geographic Customers],
+    ,
+    DESC,
+    DENSE
+)
+
+Show Top 10 State =
+VAR SelectedMetric = SELECTEDVALUE ( 'Regional Metric'[Regional Metric], "Revenue" )
+VAR MetricRank =
+    SWITCH (
+        SelectedMetric,
+        "Profit", [State Profit Rank],
+        "Orders", [State Orders Rank],
+        "Customers", [State Customers Rank],
+        [State Revenue Rank]
+    )
+RETURN
+    IF ( MetricRank <= 10, 1, 0 )
+
+Selected Product Metric =
+VAR SelectedMetric = SELECTEDVALUE ( 'Product Metric'[Product Metric], "Revenue" )
+RETURN
+    SWITCH (
+        SelectedMetric,
+        "Profit", [Gross Profit after adjustments],
+        "Units", [Units Sold],
+        [Revenue Before Refunds]
+    )
+
+Selected Regional Metric =
+VAR SelectedMetric = SELECTEDVALUE ( 'Regional Metric'[Regional Metric], "Revenue" )
+RETURN
+    SWITCH (
+        SelectedMetric,
+        "Profit", [Gross Profit after adjustments],
+        "Orders", [Revenue Orders],
+        "Customers", [Geographic Customers],
+        [Net Revenue]
+    )
+
+Selected Product Metric Title =
+"Top Products by "
+    & SELECTEDVALUE ( 'Product Metric'[Product Metric], "Revenue" )
+
+Selected Regional Metric Title =
+"State Performance by "
+    & SELECTEDVALUE ( 'Regional Metric'[Regional Metric], "Revenue" )
+
+// Important validation rule:
+// Use Net Revenue and Gross Profit after adjustments at Product, Region, or State
+// grain only after model relationships make those dimensions filter processed
+// refunds correctly. Until then, label geographic/product revenue as Revenue
+// Before Refunds and use Gross Profit Before Adjustments.
