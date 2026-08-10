@@ -1,0 +1,31 @@
+relationship 'Sales Date'
+	fromColumn: FactSales.'Order Date'
+	toColumn: Date.Date
+
+relationship 'Refund Date'
+	fromColumn: FactRefunds.'Return Date'
+	toColumn: Date.Date
+
+relationship 'Sales Customer'
+	fromColumn: FactSales.'Customer ID'
+	toColumn: Customers.'Customer ID'
+
+relationship 'Refund Customer'
+	fromColumn: FactRefunds.'Customer ID'
+	toColumn: Customers.'Customer ID'
+
+relationship 'Sales Product'
+	fromColumn: FactSales.'Product ID'
+	toColumn: Products.'Product ID'
+
+relationship 'Refund Product'
+	fromColumn: FactRefunds.'Product ID'
+	toColumn: Products.'Product ID'
+
+relationship 'Sales Channel'
+	fromColumn: FactSales.Channel
+	toColumn: Channels.Channel
+
+relationship 'Refund Channel'
+	fromColumn: FactRefunds.Channel
+	toColumn: Channels.Channel

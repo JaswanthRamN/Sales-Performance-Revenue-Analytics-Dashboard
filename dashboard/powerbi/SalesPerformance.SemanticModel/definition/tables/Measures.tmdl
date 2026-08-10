@@ -1,0 +1,111 @@
+table Measures
+
+	measure 'Gross Revenue' = SUM ( FactSales[Line Revenue] )
+		formatString: $#,##0;($#,##0);$0
+
+	measure 'Order Discounts' = SUM ( FactSales[Allocated Order Discount] )
+		formatString: $#,##0;($#,##0);$0
+
+	measure 'Revenue Before Refunds' = [Gross Revenue] - [Order Discounts]
+		formatString: $#,##0;($#,##0);$0
+
+	measure 'Processed Refunds' = CALCULATE ( SUM ( FactRefunds[Refund Amount] ), FactRefunds[Refund Status] = "Processed" )
+		formatString: $#,##0;($#,##0);$0
+
+	measure 'Net Revenue' = [Revenue Before Refunds] - [Processed Refunds]
+		formatString: $#,##0;($#,##0);$0
+
+	measure 'Gross Profit Before Adjustments' = SUM ( FactSales[Gross Profit Before Adjustments] )
+		formatString: $#,##0;($#,##0);$0
+
+	measure 'Gross Profit after adjustments' = [Gross Profit Before Adjustments] - [Order Discounts] - [Processed Refunds]
+		formatString: $#,##0;($#,##0);$0
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit after adjustments], [Net Revenue] )
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Revenue Orders' = DISTINCTCOUNT ( FactSales[Order ID] )
+		formatString: #,##0
+
+	measure 'Units Sold' = SUM ( FactSales[Quantity] )
+		formatString: #,##0
+
+	measure 'Average Order Value' = DIVIDE ( [Revenue Before Refunds], [Revenue Orders] )
+		formatString: $#,##0;($#,##0);$0
+
+	measure 'Net Revenue PY' = CALCULATE ( [Net Revenue], SAMEPERIODLASTYEAR ( Date[Date] ) )
+		formatString: $#,##0;($#,##0);$0
+
+	measure 'Net Revenue YoY %' = DIVIDE ( [Net Revenue] - [Net Revenue PY], [Net Revenue PY] )
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Revenue Before Refunds PY' = CALCULATE ( [Revenue Before Refunds], SAMEPERIODLASTYEAR ( Date[Date] ) )
+		formatString: $#,##0;($#,##0);$0
+
+	measure 'Gross Profit PY' = CALCULATE ( [Gross Profit after adjustments], SAMEPERIODLASTYEAR ( Date[Date] ) )
+		formatString: $#,##0;($#,##0);$0
+
+	measure 'Revenue Orders PY' = CALCULATE ( [Revenue Orders], SAMEPERIODLASTYEAR ( Date[Date] ) )
+		formatString: #,##0
+
+	measure 'Average Order Value PY' = CALCULATE ( [Average Order Value], SAMEPERIODLASTYEAR ( Date[Date] ) )
+		formatString: $#,##0;($#,##0);$0
+
+	measure 'Purchasing Customers' = CALCULATE ( DISTINCTCOUNT ( FactSales[Customer ID] ), FactSales[Customer ID] <> "GUEST" )
+		formatString: #,##0
+
+	measure 'Purchasing Customers PY' = CALCULATE ( [Purchasing Customers], SAMEPERIODLASTYEAR ( Date[Date] ) )
+		formatString: #,##0
+
+	measure 'Customer Growth %' = DIVIDE ( [Purchasing Customers] - [Purchasing Customers PY], [Purchasing Customers PY] )
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'New Customers' = VAR PeriodStart = MIN ( Date[Date] ) VAR PeriodEnd = MAX ( Date[Date] ) RETURN CALCULATE ( DISTINCTCOUNT ( FactSales[Customer ID] ), FactSales[Customer ID] <> "GUEST", FILTER ( Customers, Customers[First Purchase Date] >= PeriodStart && Customers[First Purchase Date] <= PeriodEnd ) )
+		formatString: #,##0
+
+	measure 'Returning Customers' = MAX ( [Purchasing Customers] - [New Customers], 0 )
+		formatString: #,##0
+
+	measure 'Customer Revenue' = [Revenue Before Refunds]
+		formatString: $#,##0;($#,##0);$0
+
+	measure 'Churn Snapshot Customers' = CALCULATE ( COUNTROWS ( Customers ), Customers[Customer ID] <> "GUEST", Customers[Churn Status] <> "Unknown" )
+		formatString: #,##0
+
+	measure 'Churned Customers 90-Day' = CALCULATE ( COUNTROWS ( Customers ), Customers[Churn Status] = "Churned" )
+		formatString: #,##0
+
+	measure '90-Day Churn Rate' = DIVIDE ( [Churned Customers 90-Day], [Churn Snapshot Customers] )
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure '90-Day Retention Rate' = 1 - [90-Day Churn Rate]
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Repeat Buyers' = CALCULATE ( COUNTROWS ( Customers ), Customers[Customer ID] <> "GUEST", Customers[Lifetime Order Count] >= 2 )
+		formatString: #,##0
+
+	measure 'Lifetime Purchasing Customers' = CALCULATE ( COUNTROWS ( Customers ), Customers[Customer ID] <> "GUEST", Customers[Lifetime Order Count] >= 1 )
+		formatString: #,##0
+
+	measure 'Repeat Purchase Rate' = DIVIDE ( [Repeat Buyers], [Lifetime Purchasing Customers] )
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Cohort Retention %' = DIVIDE ( AVERAGE ( CohortRetention[Retention Pct] ), 100 )
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Days Since Last Order' = MAX ( Customers[Days Since Last Order] )
+		formatString: #,##0
+
+	measure 'Selling Products' = DISTINCTCOUNT ( FactSales[Product ID] )
+		formatString: #,##0
+
+	measure 'Geographic Customers' = CALCULATE ( DISTINCTCOUNT ( FactSales[Customer ID] ), FactSales[Customer ID] <> "GUEST" )
+		formatString: #,##0
+
+	column Dummy
+		isHidden
+		sourceColumn: [Dummy]
+
+	partition Measures = calculated
+		mode: import
+		source = ROW ( "Dummy", BLANK () )

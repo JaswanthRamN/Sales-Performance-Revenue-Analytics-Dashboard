@@ -1,0 +1,64 @@
+table FactRefunds
+
+	column 'Return ID'
+		dataType: string
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: return_id
+
+	column 'Return Date'
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: return_date
+
+	column 'Order Item ID'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+	column 'Order ID'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column 'Customer ID'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column 'Channel'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: channel
+
+	column 'Refund Amount'
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: refund_amount
+
+	column 'Refund Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: refund_status
+
+	partition FactRefunds = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\abhig\Desktop\Jaswanth project\Sales-Performance-Revenue-Analytics-Dashboard\data\processed\powerbi\fact_refunds.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"return_id", type text}, {"return_date", type date}, {"order_item_id", type text}, {"order_id", type text}, {"customer_id", type text}, {"product_id", type text}, {"channel", type text}, {"refund_amount", Currency.Type}, {"refund_status", type text}}, "en-US")
+			in
+				Typed

@@ -1,0 +1,501 @@
+product_id,product_name,category,subcategory,brand,unit_price,unit_cost,stock_quantity,is_active
+PROD-0001,Glowup Outdoor Toys I769,Toys & Games,Outdoor Toys,Techpro,108.73,47.79,264,0
+PROD-0002,Urbantrend Supplements X623,Beauty & Health,Supplements,Homecomfort,120.74,52.66,310,1
+PROD-0003,Urbantrend Appliances G158,Home & Kitchen,Appliances,Urbantrend,220.57,143.94,284,1
+PROD-0004,Techpro Men'S Shirts T943,Clothing,Men'S Shirts,Primechoice,123.4,65.84,198,1
+PROD-0005,Readmore Cookware G105,Home & Kitchen,Cookware,Elitegear,187.81,98.91,488,1
+PROD-0006,Ecosmart Action Figures S525,Toys & Games,Action Figures,Activelife,103.75,48.19,316,1
+PROD-0007,Naturefirst Smartphones P184,Electronics,Smartphones,Stylemax,1272.74,841.18,377,1
+PROD-0008,Urbantrend Action Figures G803,Toys & Games,Action Figures,Techpro,163.43,60.08,307,1
+PROD-0009,Swifttech Magazines S611,Books & Media,Magazines,Luxeline,74.23,50.5,144,1
+PROD-0010,Valuemart Decor C723,Home & Kitchen,Decor,Elitegear,319.41,146.5,33,1
+PROD-0011,Primechoice Puzzles D248,Toys & Games,Puzzles,Valuemart,107.98,61.14,332,1
+PROD-0012,Naturefirst Activewear M149,Clothing,Activewear,Elitegear,53.67,30.13,254,1
+PROD-0013,Funzone Fitness Equipment U254,Sports & Outdoors,Fitness Equipment,Valuemart,270.69,167.51,468,0
+PROD-0014,Luxeline Skincare X255,Beauty & Health,Skincare,Ecosmart,134.38,84.99,193,1
+PROD-0015,Swifttech Furniture D312,Home & Kitchen,Furniture,Readmore,774.88,332.4,379,1
+PROD-0016,Elitegear Makeup F220,Beauty & Health,Makeup,Funzone,73.58,31.55,68,1
+PROD-0017,Luxeline Appliances V817,Home & Kitchen,Appliances,Elitegear,466.17,198.38,340,1
+PROD-0018,Readmore Decor O519,Home & Kitchen,Decor,Valuemart,519.57,252.31,83,1
+PROD-0019,Swifttech Makeup O870,Beauty & Health,Makeup,Valuemart,27.72,9.72,134,1
+PROD-0020,Homecomfort Skincare V242,Beauty & Health,Skincare,Glowup,88.25,60.18,61,1
+PROD-0021,Luxeline Skincare B217,Beauty & Health,Skincare,Elitegear,33.87,16.5,447,1
+PROD-0022,Homecomfort Activewear T889,Clothing,Activewear,Activelife,97.46,53.67,466,1
+PROD-0023,Primechoice Non-Fiction X789,Books & Media,Non-Fiction,Glowup,16.36,8.19,203,1
+PROD-0024,Ecosmart Non-Fiction C218,Books & Media,Non-Fiction,Readmore,18.1,6.41,29,1
+PROD-0025,Valuemart Makeup D491,Beauty & Health,Makeup,Glowup,115.01,76.74,156,1
+PROD-0026,Urbantrend Activewear M207,Clothing,Activewear,Valuemart,262.72,123.25,175,1
+PROD-0027,Homecomfort Appliances E285,Home & Kitchen,Appliances,Naturefirst,343.18,186.75,19,1
+PROD-0028,Naturefirst Non-Fiction B223,Books & Media,Non-Fiction,Swifttech,48.99,19.27,337,1
+PROD-0029,Ecosmart Bedding T838,Home & Kitchen,Bedding,Valuemart,653.15,412.85,456,1
+PROD-0030,Readmore Video Games B557,Toys & Games,Video Games,Homecomfort,37.51,24.99,10,1
+PROD-0031,Glowup Activewear E840,Clothing,Activewear,Funzone,28.95,15.18,441,1
+PROD-0032,Activelife Cameras K777,Electronics,Cameras,Funzone,1794.88,1151.09,439,0
+PROD-0033,Urbantrend Non-Fiction X641,Books & Media,Non-Fiction,Primechoice,27.68,14.5,454,1
+PROD-0034,Valuemart Magazines Y548,Books & Media,Magazines,Techpro,34.7,19.51,462,1
+PROD-0035,Activelife Cookware H302,Home & Kitchen,Cookware,Stylemax,819.49,507.66,243,1
+PROD-0036,Funzone Headphones T864,Electronics,Headphones,Readmore,212.52,80.09,157,1
+PROD-0037,Activelife Running X319,Sports & Outdoors,Running,Elitegear,223.94,79.85,35,1
+PROD-0038,Activelife Camping Gear B400,Sports & Outdoors,Camping Gear,Primechoice,119.53,70.06,358,1
+PROD-0039,Ecosmart Decor S297,Home & Kitchen,Decor,Stylemax,489.82,310.72,417,1
+PROD-0040,Stylemax Haircare N489,Beauty & Health,Haircare,Urbantrend,29.4,20.54,47,1
+PROD-0041,Elitegear Women'S Dresses K313,Clothing,Women'S Dresses,Activelife,251.75,115.6,478,1
+PROD-0042,Primechoice Magazines R113,Books & Media,Magazines,Elitegear,47.33,27.1,352,1
+PROD-0043,Swifttech Decor V283,Home & Kitchen,Decor,Readmore,461.33,196.53,4,1
+PROD-0044,Swifttech Supplements O766,Beauty & Health,Supplements,Luxeline,104.18,42.52,473,1
+PROD-0045,Homecomfort Cameras V930,Electronics,Cameras,Valuemart,799.13,439.81,10,0
+PROD-0046,Glowup Headphones J895,Electronics,Headphones,Techpro,1653.34,797.74,282,1
+PROD-0047,Techpro Men'S Shirts Q206,Clothing,Men'S Shirts,Glowup,241.13,93.45,114,1
+PROD-0048,Techpro Camping Gear E882,Sports & Outdoors,Camping Gear,Glowup,589,208.68,417,1
+PROD-0049,Valuemart Fragrances Z388,Beauty & Health,Fragrances,Urbantrend,69.27,40.56,7,1
+PROD-0050,Valuemart Furniture F202,Home & Kitchen,Furniture,Ecosmart,467.89,185.84,378,1
+PROD-0051,Naturefirst Smartwatches C391,Electronics,Smartwatches,Readmore,742.74,400.37,10,1
+PROD-0052,Naturefirst Men'S Shirts A908,Clothing,Men'S Shirts,Luxeline,50.59,21.1,92,1
+PROD-0053,Techpro Magazines R799,Books & Media,Magazines,Funzone,10.35,4.24,330,1
+PROD-0054,Primechoice Video Games M740,Toys & Games,Video Games,Funzone,136.02,81.14,376,1
+PROD-0055,Homecomfort Furniture Q243,Home & Kitchen,Furniture,Stylemax,45.03,26.93,175,1
+PROD-0056,Glowup Fiction K980,Books & Media,Fiction,Primechoice,12.97,7.48,306,1
+PROD-0057,Naturefirst Activewear A690,Clothing,Activewear,Urbantrend,46.94,27.66,475,1
+PROD-0058,Elitegear Non-Fiction V434,Books & Media,Non-Fiction,Naturefirst,30,16.51,65,1
+PROD-0059,Glowup Laptops E253,Electronics,Laptops,Stylemax,95.18,59.69,301,1
+PROD-0060,Urbantrend Appliances T393,Home & Kitchen,Appliances,Elitegear,525.22,284.62,255,1
+PROD-0061,Elitegear Fitness Equipment M231,Sports & Outdoors,Fitness Equipment,Ecosmart,337.5,219.45,483,1
+PROD-0062,Primechoice Haircare A960,Beauty & Health,Haircare,Glowup,18.65,10.24,213,1
+PROD-0063,Stylemax Outdoor Toys S298,Toys & Games,Outdoor Toys,Funzone,165.75,69.31,40,1
+PROD-0064,Elitegear Cycling W967,Sports & Outdoors,Cycling,Urbantrend,244.37,112.19,178,1
+PROD-0065,Glowup Non-Fiction L458,Books & Media,Non-Fiction,Glowup,57.14,38.89,298,1
+PROD-0066,Homecomfort Jackets X489,Clothing,Jackets,Elitegear,87.13,44.7,498,0
+PROD-0067,Luxeline Supplements Z167,Beauty & Health,Supplements,Homecomfort,15.54,10.38,101,1
+PROD-0068,Activelife Cookware Z859,Home & Kitchen,Cookware,Funzone,723.23,487.05,120,1
+PROD-0069,Readmore Shoes X770,Clothing,Shoes,Naturefirst,209.59,109.41,472,1
+PROD-0070,Urbantrend Puzzles A924,Toys & Games,Puzzles,Stylemax,189.68,100.78,105,0
+PROD-0071,Elitegear Skincare G832,Beauty & Health,Skincare,Elitegear,64.1,43.02,320,0
+PROD-0072,Valuemart Fiction V682,Books & Media,Fiction,Glowup,44.12,20.25,256,1
+PROD-0073,Homecomfort Video Games T453,Toys & Games,Video Games,Luxeline,45.42,21.24,496,1
+PROD-0074,Glowup Decor E897,Home & Kitchen,Decor,Primechoice,476.18,185.79,279,1
+PROD-0075,Luxeline Team Sports W697,Sports & Outdoors,Team Sports,Readmore,184.68,115.3,479,1
+PROD-0076,Funzone Makeup P943,Beauty & Health,Makeup,Urbantrend,34.34,20.77,387,1
+PROD-0077,Elitegear Textbooks A894,Books & Media,Textbooks,Swifttech,8.5,5.51,221,1
+PROD-0078,Techpro Team Sports D334,Sports & Outdoors,Team Sports,Primechoice,529.55,363.03,383,1
+PROD-0079,Techpro Running O221,Sports & Outdoors,Running,Primechoice,26.36,10.23,472,1
+PROD-0080,Funzone Camping Gear E382,Sports & Outdoors,Camping Gear,Activelife,242.08,144.79,288,1
+PROD-0081,Readmore Skincare G534,Beauty & Health,Skincare,Naturefirst,25.69,11.08,182,1
+PROD-0082,Activelife Audiobooks L662,Books & Media,Audiobooks,Primechoice,61.97,39.41,479,1
+PROD-0083,Primechoice Fiction K652,Books & Media,Fiction,Elitegear,58.76,24.4,45,1
+PROD-0084,Readmore Headphones L496,Electronics,Headphones,Homecomfort,1661.67,876.14,379,1
+PROD-0085,Homecomfort Decor J880,Home & Kitchen,Decor,Ecosmart,170.77,77.93,23,1
+PROD-0086,Luxeline Non-Fiction E317,Books & Media,Non-Fiction,Valuemart,70.91,42.34,324,1
+PROD-0087,Homecomfort Makeup A365,Beauty & Health,Makeup,Glowup,111.94,49.79,440,1
+PROD-0088,Urbantrend Tablets C860,Electronics,Tablets,Techpro,797.18,291.98,335,1
+PROD-0089,Readmore Tablets Y259,Electronics,Tablets,Funzone,373.5,259.55,276,1
+PROD-0090,Homecomfort Makeup A244,Beauty & Health,Makeup,Stylemax,103.85,71.13,130,0
+PROD-0091,Swifttech Appliances P155,Home & Kitchen,Appliances,Funzone,858.92,399.12,410,1
+PROD-0092,Homecomfort Board Games N226,Toys & Games,Board Games,Swifttech,54.64,37.83,404,0
+PROD-0093,Swifttech Jackets L728,Clothing,Jackets,Activelife,240.83,86.73,335,1
+PROD-0094,Luxeline Smartphones F590,Electronics,Smartphones,Naturefirst,1310.96,879.25,233,1
+PROD-0095,Ecosmart Bedding H670,Home & Kitchen,Bedding,Stylemax,493.26,335.65,385,1
+PROD-0096,Primechoice Women'S Dresses P384,Clothing,Women'S Dresses,Urbantrend,269.61,169.15,495,1
+PROD-0097,Naturefirst Outdoor Toys B270,Toys & Games,Outdoor Toys,Funzone,117.33,48.97,378,1
+PROD-0098,Urbantrend Action Figures T734,Toys & Games,Action Figures,Valuemart,188.48,118.38,48,1
+PROD-0099,Elitegear Bedding B553,Home & Kitchen,Bedding,Homecomfort,713.93,462.03,207,0
+PROD-0100,Homecomfort Fiction X838,Books & Media,Fiction,Activelife,19,12.09,372,1
+PROD-0101,Funzone Audiobooks C541,Books & Media,Audiobooks,Elitegear,57.67,39.63,395,1
+PROD-0102,Urbantrend Makeup N982,Beauty & Health,Makeup,Primechoice,135.58,54.51,316,1
+PROD-0103,Primechoice Jackets S122,Clothing,Jackets,Funzone,83.1,51.23,4,1
+PROD-0104,Valuemart Headphones N333,Electronics,Headphones,Stylemax,1280.53,630.71,441,1
+PROD-0105,Luxeline Camping Gear E229,Sports & Outdoors,Camping Gear,Primechoice,89.6,48.73,481,1
+PROD-0106,Stylemax Smartwatches J643,Electronics,Smartwatches,Naturefirst,435.45,216.41,256,1
+PROD-0107,Stylemax Jackets U209,Clothing,Jackets,Luxeline,250.39,172.11,264,1
+PROD-0108,Valuemart Running K427,Sports & Outdoors,Running,Ecosmart,378.31,151.93,171,1
+PROD-0109,Naturefirst Bedding I984,Home & Kitchen,Bedding,Urbantrend,105.34,52.42,304,1
+PROD-0110,Valuemart Jeans F947,Clothing,Jeans,Homecomfort,74.86,33.78,160,1
+PROD-0111,Readmore Outdoor Toys V746,Toys & Games,Outdoor Toys,Naturefirst,97.53,38.44,309,1
+PROD-0112,Homecomfort Men'S Shirts U107,Clothing,Men'S Shirts,Naturefirst,74.18,45.68,306,1
+PROD-0113,Primechoice Cookware H818,Home & Kitchen,Cookware,Homecomfort,535.17,328.45,399,1
+PROD-0114,Activelife Decor W987,Home & Kitchen,Decor,Ecosmart,360.41,245.9,305,1
+PROD-0115,Activelife Skincare J133,Beauty & Health,Skincare,Luxeline,133.52,50.56,252,0
+PROD-0116,Funzone Women'S Dresses H160,Clothing,Women'S Dresses,Luxeline,269.23,137.24,45,1
+PROD-0117,Homecomfort Team Sports D117,Sports & Outdoors,Team Sports,Glowup,551,239.95,459,1
+PROD-0118,Techpro Storage T471,Home & Kitchen,Storage,Urbantrend,714.08,307.61,428,0
+PROD-0119,Techpro Textbooks M608,Books & Media,Textbooks,Ecosmart,6,3.74,457,1
+PROD-0120,Homecomfort Appliances S886,Home & Kitchen,Appliances,Swifttech,704.97,347.76,9,1
+PROD-0121,Ecosmart Decor U562,Home & Kitchen,Decor,Naturefirst,451.85,162.21,129,1
+PROD-0122,Valuemart Laptops L533,Electronics,Laptops,Glowup,1009.62,547.59,408,1
+PROD-0123,Funzone Camping Gear Z415,Sports & Outdoors,Camping Gear,Techpro,146.44,52.33,239,1
+PROD-0124,Homecomfort Non-Fiction T166,Books & Media,Non-Fiction,Ecosmart,79.88,30.02,35,1
+PROD-0125,Swifttech Furniture L553,Home & Kitchen,Furniture,Urbantrend,22.64,13.22,287,1
+PROD-0126,Luxeline Puzzles S793,Toys & Games,Puzzles,Swifttech,74.91,36.64,40,1
+PROD-0127,Readmore Tablets Y456,Electronics,Tablets,Luxeline,86.21,44.95,340,1
+PROD-0128,Activelife Storage L391,Home & Kitchen,Storage,Readmore,222.74,146.38,436,0
+PROD-0129,Ecosmart Appliances N963,Home & Kitchen,Appliances,Funzone,141.77,65.62,16,1
+PROD-0130,Luxeline Textbooks F352,Books & Media,Textbooks,Urbantrend,53.57,29.68,157,1
+PROD-0131,Valuemart Smartphones I591,Electronics,Smartphones,Swifttech,1692.14,746.12,106,1
+PROD-0132,Glowup Shoes D240,Clothing,Shoes,Primechoice,283,104.58,362,1
+PROD-0133,Readmore Non-Fiction Z357,Books & Media,Non-Fiction,Luxeline,43.18,24.91,144,1
+PROD-0134,Swifttech Audiobooks O544,Books & Media,Audiobooks,Swifttech,6.34,2.23,241,1
+PROD-0135,Ecosmart Activewear A213,Clothing,Activewear,Valuemart,232.1,125.2,294,1
+PROD-0136,Luxeline Puzzles B668,Toys & Games,Puzzles,Funzone,38.12,20.33,339,1
+PROD-0137,Activelife Women'S Dresses B887,Clothing,Women'S Dresses,Primechoice,150.25,86.36,241,1
+PROD-0138,Ecosmart Headphones D916,Electronics,Headphones,Ecosmart,719.63,464.02,345,1
+PROD-0139,Techpro Puzzles Z626,Toys & Games,Puzzles,Ecosmart,178.79,65.98,424,1
+PROD-0140,Stylemax Video Games D139,Toys & Games,Video Games,Funzone,42.34,18.99,20,1
+PROD-0141,Homecomfort Laptops G127,Electronics,Laptops,Activelife,1167.3,611.21,232,1
+PROD-0142,Valuemart Storage Z854,Home & Kitchen,Storage,Ecosmart,421.7,249.65,433,1
+PROD-0143,Ecosmart Decor Z522,Home & Kitchen,Decor,Activelife,801.96,404.24,258,1
+PROD-0144,Funzone Activewear R335,Clothing,Activewear,Primechoice,286.95,165.3,30,1
+PROD-0145,Elitegear Shoes D560,Clothing,Shoes,Primechoice,265.69,117.75,96,1
+PROD-0146,Valuemart Fiction M382,Books & Media,Fiction,Techpro,32.82,19.78,386,1
+PROD-0147,Funzone Fiction Y192,Books & Media,Fiction,Urbantrend,55.18,23.23,76,0
+PROD-0148,Urbantrend Haircare P265,Beauty & Health,Haircare,Naturefirst,128.85,76.49,106,1
+PROD-0149,Ecosmart Storage N628,Home & Kitchen,Storage,Primechoice,789.6,305.34,155,1
+PROD-0150,Elitegear Jackets B657,Clothing,Jackets,Activelife,29.87,13.77,486,1
+PROD-0151,Funzone Textbooks A629,Books & Media,Textbooks,Readmore,29.27,17.58,207,1
+PROD-0152,Funzone Cycling D931,Sports & Outdoors,Cycling,Readmore,410.88,147.77,432,1
+PROD-0153,Elitegear Tablets X786,Electronics,Tablets,Primechoice,1137.03,552.63,55,1
+PROD-0154,Activelife Activewear L558,Clothing,Activewear,Glowup,81.05,51.6,168,1
+PROD-0155,Activelife Cycling D251,Sports & Outdoors,Cycling,Homecomfort,213.81,83.56,246,1
+PROD-0156,Urbantrend Cookware S131,Home & Kitchen,Cookware,Homecomfort,137.52,79.6,315,1
+PROD-0157,Luxeline Magazines X210,Books & Media,Magazines,Valuemart,46.74,30.11,102,1
+PROD-0158,Glowup Camping Gear K821,Sports & Outdoors,Camping Gear,Techpro,514.98,213.01,17,1
+PROD-0159,Glowup Skincare B574,Beauty & Health,Skincare,Luxeline,13.77,8.1,457,1
+PROD-0160,Stylemax Camping Gear C300,Sports & Outdoors,Camping Gear,Glowup,124.98,55.16,121,1
+PROD-0161,Funzone Bedding Q143,Home & Kitchen,Bedding,Glowup,715.85,321.33,214,1
+PROD-0162,Glowup Jackets N563,Clothing,Jackets,Ecosmart,293.18,123.75,217,1
+PROD-0163,Stylemax Team Sports D352,Sports & Outdoors,Team Sports,Urbantrend,412.52,165.95,23,1
+PROD-0164,Stylemax Decor B573,Home & Kitchen,Decor,Naturefirst,676.39,459.64,307,1
+PROD-0165,Funzone Non-Fiction W334,Books & Media,Non-Fiction,Glowup,35.66,18.43,185,1
+PROD-0166,Readmore Women'S Dresses K181,Clothing,Women'S Dresses,Stylemax,139.32,87.23,339,1
+PROD-0167,Elitegear Men'S Shirts B932,Clothing,Men'S Shirts,Funzone,146.62,53.74,479,1
+PROD-0168,Swifttech Haircare J469,Beauty & Health,Haircare,Luxeline,134.76,84.96,259,1
+PROD-0169,Ecosmart Cycling Q382,Sports & Outdoors,Cycling,Ecosmart,447.7,236.89,145,1
+PROD-0170,Funzone Running P407,Sports & Outdoors,Running,Readmore,509.65,182.71,315,1
+PROD-0171,Primechoice Video Games G920,Toys & Games,Video Games,Valuemart,178.87,84.61,112,1
+PROD-0172,Luxeline Cookware M279,Home & Kitchen,Cookware,Stylemax,762.63,532.92,126,1
+PROD-0173,Valuemart Jeans D820,Clothing,Jeans,Glowup,270.49,104.15,386,1
+PROD-0174,Primechoice Fiction G125,Books & Media,Fiction,Primechoice,23.51,8.43,459,1
+PROD-0175,Glowup Headphones A678,Electronics,Headphones,Elitegear,1858.9,782.31,425,1
+PROD-0176,Naturefirst Running N286,Sports & Outdoors,Running,Readmore,217.33,98.2,492,1
+PROD-0177,Activelife Furniture L644,Home & Kitchen,Furniture,Readmore,781.66,477.87,40,1
+PROD-0178,Valuemart Video Games Q792,Toys & Games,Video Games,Funzone,73.8,33.13,130,1
+PROD-0179,Readmore Outdoor Toys L557,Toys & Games,Outdoor Toys,Stylemax,181.3,116.94,489,0
+PROD-0180,Ecosmart Storage N820,Home & Kitchen,Storage,Elitegear,508.2,253.82,274,1
+PROD-0181,Naturefirst Jackets N710,Clothing,Jackets,Stylemax,235.53,91.95,104,1
+PROD-0182,Naturefirst Supplements I608,Beauty & Health,Supplements,Activelife,127.16,68.94,182,1
+PROD-0183,Urbantrend Supplements A309,Beauty & Health,Supplements,Elitegear,33.66,17.81,129,1
+PROD-0184,Homecomfort Camping Gear D674,Sports & Outdoors,Camping Gear,Luxeline,220.47,85.39,13,0
+PROD-0185,Ecosmart Cookware A441,Home & Kitchen,Cookware,Glowup,565.43,232.44,209,1
+PROD-0186,Naturefirst Tablets G787,Electronics,Tablets,Elitegear,924.01,435.05,484,1
+PROD-0187,Homecomfort Running Z993,Sports & Outdoors,Running,Readmore,571.04,283.48,256,1
+PROD-0188,Swifttech Video Games Y305,Toys & Games,Video Games,Primechoice,103.79,40.28,43,1
+PROD-0189,Ecosmart Decor T512,Home & Kitchen,Decor,Activelife,718.46,257.71,62,0
+PROD-0190,Glowup Activewear F942,Clothing,Activewear,Ecosmart,194.27,72.12,425,1
+PROD-0191,Techpro Running Z550,Sports & Outdoors,Running,Techpro,478.52,325.57,373,1
+PROD-0192,Elitegear Supplements I958,Beauty & Health,Supplements,Funzone,86.74,39.23,406,1
+PROD-0193,Readmore Headphones N503,Electronics,Headphones,Elitegear,564.27,385.96,354,1
+PROD-0194,Primechoice Board Games N942,Toys & Games,Board Games,Ecosmart,132.84,48.37,421,1
+PROD-0195,Funzone Magazines E180,Books & Media,Magazines,Primechoice,31.61,19.13,267,1
+PROD-0196,Activelife Outdoor Toys L699,Toys & Games,Outdoor Toys,Valuemart,20.95,11.79,14,1
+PROD-0197,Techpro Cycling C637,Sports & Outdoors,Cycling,Swifttech,233.43,112.34,164,1
+PROD-0198,Stylemax Magazines H950,Books & Media,Magazines,Techpro,16.25,10.12,321,1
+PROD-0199,Techpro Jeans E816,Clothing,Jeans,Funzone,29.88,11.94,102,1
+PROD-0200,Ecosmart Fragrances P119,Beauty & Health,Fragrances,Activelife,37.07,14.58,299,1
+PROD-0201,Stylemax Running B158,Sports & Outdoors,Running,Activelife,541.06,285.47,256,1
+PROD-0202,Naturefirst Makeup I512,Beauty & Health,Makeup,Readmore,50.44,18.97,196,1
+PROD-0203,Primechoice Audiobooks N535,Books & Media,Audiobooks,Valuemart,50.65,21.96,498,1
+PROD-0204,Techpro Cameras D418,Electronics,Cameras,Valuemart,1403.31,678.8,352,1
+PROD-0205,Homecomfort Supplements K741,Beauty & Health,Supplements,Activelife,56.51,39.16,235,1
+PROD-0206,Stylemax Action Figures S125,Toys & Games,Action Figures,Ecosmart,37.96,15.37,402,0
+PROD-0207,Elitegear Video Games Y169,Toys & Games,Video Games,Swifttech,90.56,31.91,229,0
+PROD-0208,Glowup Outdoor Toys Z219,Toys & Games,Outdoor Toys,Glowup,73.72,41.05,341,1
+PROD-0209,Luxeline Appliances B557,Home & Kitchen,Appliances,Glowup,172.96,111.31,81,1
+PROD-0210,Activelife Textbooks S597,Books & Media,Textbooks,Stylemax,10.06,6.27,381,1
+PROD-0211,Urbantrend Camping Gear V578,Sports & Outdoors,Camping Gear,Readmore,491.56,216.58,131,1
+PROD-0212,Stylemax Furniture D358,Home & Kitchen,Furniture,Stylemax,203.51,121.76,231,1
+PROD-0213,Homecomfort Running B120,Sports & Outdoors,Running,Glowup,51.39,21.88,483,1
+PROD-0214,Swifttech Outdoor Toys X770,Toys & Games,Outdoor Toys,Techpro,65.62,27.95,350,1
+PROD-0215,Swifttech Cycling I699,Sports & Outdoors,Cycling,Swifttech,176.98,67.06,198,1
+PROD-0216,Activelife Activewear H656,Clothing,Activewear,Luxeline,239.37,86.86,439,1
+PROD-0217,Homecomfort Men'S Shirts Y665,Clothing,Men'S Shirts,Techpro,50.74,25.46,478,1
+PROD-0218,Luxeline Audiobooks C940,Books & Media,Audiobooks,Activelife,14.48,5.93,405,1
+PROD-0219,Funzone Supplements W676,Beauty & Health,Supplements,Naturefirst,23.56,10.01,194,1
+PROD-0220,Luxeline Jackets Y816,Clothing,Jackets,Naturefirst,114.77,73.72,178,1
+PROD-0221,Primechoice Cookware W746,Home & Kitchen,Cookware,Homecomfort,448.34,293.88,333,1
+PROD-0222,Naturefirst Jeans W376,Clothing,Jeans,Glowup,159.89,83.76,436,1
+PROD-0223,Valuemart Fragrances S103,Beauty & Health,Fragrances,Ecosmart,143.36,75.85,389,1
+PROD-0224,Techpro Running K355,Sports & Outdoors,Running,Activelife,97.9,46.84,9,1
+PROD-0225,Glowup Shoes V824,Clothing,Shoes,Luxeline,232.12,106.42,114,1
+PROD-0226,Funzone Supplements C424,Beauty & Health,Supplements,Luxeline,125.55,55.13,394,1
+PROD-0227,Funzone Cycling Z276,Sports & Outdoors,Cycling,Luxeline,184.31,84.95,464,1
+PROD-0228,Homecomfort Laptops B361,Electronics,Laptops,Naturefirst,1120.48,592.5,422,1
+PROD-0229,Homecomfort Supplements T723,Beauty & Health,Supplements,Techpro,25.66,11.13,177,1
+PROD-0230,Swifttech Puzzles Q138,Toys & Games,Puzzles,Readmore,42.51,28.08,209,1
+PROD-0231,Primechoice Haircare Z703,Beauty & Health,Haircare,Activelife,24.93,11.13,438,0
+PROD-0232,Glowup Fiction J762,Books & Media,Fiction,Homecomfort,59.73,33.21,106,1
+PROD-0233,Funzone Board Games T941,Toys & Games,Board Games,Stylemax,41.12,22.79,218,1
+PROD-0234,Techpro Cameras P504,Electronics,Cameras,Glowup,1185.8,616.36,371,1
+PROD-0235,Homecomfort Outdoor Toys Z720,Toys & Games,Outdoor Toys,Activelife,195.54,114.31,236,1
+PROD-0236,Ecosmart Men'S Shirts Q604,Clothing,Men'S Shirts,Stylemax,149.95,102.39,89,1
+PROD-0237,Valuemart Non-Fiction U329,Books & Media,Non-Fiction,Elitegear,52.14,30.62,29,1
+PROD-0238,Elitegear Supplements U166,Beauty & Health,Supplements,Luxeline,44.86,23.98,126,1
+PROD-0239,Luxeline Smartwatches G574,Electronics,Smartwatches,Swifttech,449.7,305.71,422,1
+PROD-0240,Funzone Fiction S549,Books & Media,Fiction,Naturefirst,55.33,33.47,443,1
+PROD-0241,Naturefirst Shoes V223,Clothing,Shoes,Glowup,291.07,190.02,271,1
+PROD-0242,Glowup Board Games N491,Toys & Games,Board Games,Luxeline,72.7,35.99,452,1
+PROD-0243,Readmore Fragrances T669,Beauty & Health,Fragrances,Readmore,112.7,63.84,259,1
+PROD-0244,Valuemart Furniture X399,Home & Kitchen,Furniture,Primechoice,135.06,59.1,15,1
+PROD-0245,Elitegear Shoes D520,Clothing,Shoes,Homecomfort,238.68,98.57,41,0
+PROD-0246,Activelife Jeans M201,Clothing,Jeans,Stylemax,286.81,172.48,477,1
+PROD-0247,Luxeline Storage E321,Home & Kitchen,Storage,Readmore,340.18,127.77,140,1
+PROD-0248,Naturefirst Action Figures P393,Toys & Games,Action Figures,Elitegear,96.67,46.13,178,1
+PROD-0249,Valuemart Tablets B596,Electronics,Tablets,Glowup,403.09,145.94,476,1
+PROD-0250,Luxeline Men'S Shirts P684,Clothing,Men'S Shirts,Funzone,207.86,107.94,161,1
+PROD-0251,Activelife Furniture I354,Home & Kitchen,Furniture,Ecosmart,810.85,421.41,56,0
+PROD-0252,Elitegear Laptops H950,Electronics,Laptops,Luxeline,1238.31,450.27,392,1
+PROD-0253,Glowup Non-Fiction F880,Books & Media,Non-Fiction,Valuemart,68.88,45.16,62,1
+PROD-0254,Swifttech Bedding K547,Home & Kitchen,Bedding,Naturefirst,896.24,426.35,157,1
+PROD-0255,Readmore Textbooks F315,Books & Media,Textbooks,Naturefirst,47.21,27.62,235,1
+PROD-0256,Activelife Fragrances X805,Beauty & Health,Fragrances,Funzone,84.45,37.34,491,1
+PROD-0257,Glowup Action Figures Q785,Toys & Games,Action Figures,Funzone,196.85,125.73,133,1
+PROD-0258,Readmore Audiobooks S709,Books & Media,Audiobooks,Readmore,71.24,29.15,393,1
+PROD-0259,Readmore Cameras J696,Electronics,Cameras,Valuemart,1423.8,717.74,494,1
+PROD-0260,Swifttech Bedding S216,Home & Kitchen,Bedding,Stylemax,69.27,26.56,427,1
+PROD-0261,Funzone Running T556,Sports & Outdoors,Running,Luxeline,106.73,44.01,38,1
+PROD-0262,Primechoice Furniture Z115,Home & Kitchen,Furniture,Ecosmart,28.81,11.23,13,1
+PROD-0263,Naturefirst Furniture C828,Home & Kitchen,Furniture,Homecomfort,261.76,102.53,318,1
+PROD-0264,Luxeline Appliances I269,Home & Kitchen,Appliances,Ecosmart,434.37,225.84,151,1
+PROD-0265,Swifttech Men'S Shirts N968,Clothing,Men'S Shirts,Readmore,105.39,52.76,219,1
+PROD-0266,Luxeline Headphones V242,Electronics,Headphones,Luxeline,341.95,236.71,167,0
+PROD-0267,Swifttech Smartphones A319,Electronics,Smartphones,Readmore,159.93,101.35,311,1
+PROD-0268,Valuemart Fitness Equipment O152,Sports & Outdoors,Fitness Equipment,Primechoice,439.67,278.4,297,1
+PROD-0269,Homecomfort Cameras Q571,Electronics,Cameras,Urbantrend,1740.51,684.46,450,1
+PROD-0270,Funzone Board Games R964,Toys & Games,Board Games,Urbantrend,49.93,25.52,318,1
+PROD-0271,Naturefirst Smartwatches F208,Electronics,Smartwatches,Techpro,1450.65,593.57,433,1
+PROD-0272,Funzone Men'S Shirts C520,Clothing,Men'S Shirts,Valuemart,49.17,21.96,279,1
+PROD-0273,Ecosmart Magazines B961,Books & Media,Magazines,Activelife,25.89,16.32,207,1
+PROD-0274,Urbantrend Skincare F776,Beauty & Health,Skincare,Luxeline,24.59,10.86,463,1
+PROD-0275,Naturefirst Cycling V775,Sports & Outdoors,Cycling,Valuemart,419.82,288.43,117,1
+PROD-0276,Primechoice Audiobooks A745,Books & Media,Audiobooks,Homecomfort,79.75,31.85,461,1
+PROD-0277,Glowup Activewear Z776,Clothing,Activewear,Readmore,228.94,107.41,310,1
+PROD-0278,Elitegear Activewear U365,Clothing,Activewear,Swifttech,199.19,85.61,272,1
+PROD-0279,Funzone Supplements D970,Beauty & Health,Supplements,Funzone,89.67,57.38,294,1
+PROD-0280,Funzone Audiobooks R918,Books & Media,Audiobooks,Funzone,42.4,19.8,87,1
+PROD-0281,Funzone Cookware C340,Home & Kitchen,Cookware,Primechoice,29,12.31,374,1
+PROD-0282,Urbantrend Textbooks L800,Books & Media,Textbooks,Readmore,71.41,40.91,34,1
+PROD-0283,Homecomfort Cameras W868,Electronics,Cameras,Swifttech,1871.15,1252.25,49,1
+PROD-0284,Funzone Smartphones T685,Electronics,Smartphones,Elitegear,1616.4,739.73,192,1
+PROD-0285,Elitegear Decor Q709,Home & Kitchen,Decor,Primechoice,277.9,143.2,113,1
+PROD-0286,Primechoice Activewear Q898,Clothing,Activewear,Primechoice,55.86,27.83,37,1
+PROD-0287,Swifttech Fiction S559,Books & Media,Fiction,Stylemax,52.68,20.51,139,1
+PROD-0288,Swifttech Fiction E214,Books & Media,Fiction,Naturefirst,14.56,9.54,146,0
+PROD-0289,Homecomfort Headphones C555,Electronics,Headphones,Funzone,1615.42,1107.34,487,1
+PROD-0290,Techpro Puzzles A848,Toys & Games,Puzzles,Luxeline,102.41,70.69,449,1
+PROD-0291,Ecosmart Haircare R615,Beauty & Health,Haircare,Techpro,105.81,60.05,81,1
+PROD-0292,Naturefirst Puzzles U701,Toys & Games,Puzzles,Urbantrend,21.89,14.99,119,1
+PROD-0293,Activelife Decor J777,Home & Kitchen,Decor,Readmore,72.12,46.35,437,1
+PROD-0294,Techpro Cameras Q131,Electronics,Cameras,Readmore,543.79,362.53,168,1
+PROD-0295,Funzone Women'S Dresses C659,Clothing,Women'S Dresses,Glowup,267.37,95.06,377,1
+PROD-0296,Activelife Board Games M366,Toys & Games,Board Games,Homecomfort,18.75,9.64,3,0
+PROD-0297,Valuemart Women'S Dresses J647,Clothing,Women'S Dresses,Homecomfort,93.43,40.66,323,0
+PROD-0298,Funzone Storage E264,Home & Kitchen,Storage,Funzone,564.98,313.97,393,1
+PROD-0299,Ecosmart Team Sports Y223,Sports & Outdoors,Team Sports,Ecosmart,504.38,251.82,257,1
+PROD-0300,Ecosmart Fitness Equipment O464,Sports & Outdoors,Fitness Equipment,Stylemax,86.74,48.06,98,1
+PROD-0301,Homecomfort Action Figures Q625,Toys & Games,Action Figures,Readmore,101.65,47,411,1
+PROD-0302,Elitegear Men'S Shirts X338,Clothing,Men'S Shirts,Activelife,197.43,70.88,479,1
+PROD-0303,Techpro Fragrances S550,Beauty & Health,Fragrances,Funzone,37.57,18.15,357,1
+PROD-0304,Valuemart Magazines Q482,Books & Media,Magazines,Readmore,43.89,16.52,314,1
+PROD-0305,Activelife Jackets O111,Clothing,Jackets,Glowup,108.46,47.81,16,1
+PROD-0306,Luxeline Video Games R276,Toys & Games,Video Games,Elitegear,80.99,49.12,316,1
+PROD-0307,Techpro Non-Fiction B931,Books & Media,Non-Fiction,Stylemax,33.04,18.59,477,1
+PROD-0308,Ecosmart Board Games A365,Toys & Games,Board Games,Funzone,178.26,75.82,160,1
+PROD-0309,Funzone Fitness Equipment R147,Sports & Outdoors,Fitness Equipment,Elitegear,88.09,53.81,376,1
+PROD-0310,Activelife Board Games N585,Toys & Games,Board Games,Homecomfort,47.12,26.97,245,1
+PROD-0311,Homecomfort Headphones K584,Electronics,Headphones,Stylemax,1881.47,723.66,396,1
+PROD-0312,Elitegear Storage V195,Home & Kitchen,Storage,Valuemart,585.49,355.8,373,1
+PROD-0313,Elitegear Puzzles F962,Toys & Games,Puzzles,Luxeline,39.28,21.11,187,1
+PROD-0314,Elitegear Running G489,Sports & Outdoors,Running,Homecomfort,51.28,30.68,363,1
+PROD-0315,Urbantrend Activewear S187,Clothing,Activewear,Activelife,33.06,16.47,261,1
+PROD-0316,Ecosmart Jeans J709,Clothing,Jeans,Readmore,180.58,97.04,129,0
+PROD-0317,Glowup Storage M193,Home & Kitchen,Storage,Readmore,185.02,99.08,380,0
+PROD-0318,Elitegear Video Games Y763,Toys & Games,Video Games,Valuemart,10.41,5.46,51,1
+PROD-0319,Readmore Cameras V186,Electronics,Cameras,Primechoice,1121.3,698.25,9,1
+PROD-0320,Primechoice Smartphones F623,Electronics,Smartphones,Homecomfort,863.39,579.17,275,1
+PROD-0321,Naturefirst Makeup P790,Beauty & Health,Makeup,Elitegear,110.03,41.73,42,1
+PROD-0322,Urbantrend Running S376,Sports & Outdoors,Running,Primechoice,266.52,135.41,197,1
+PROD-0323,Primechoice Running Z269,Sports & Outdoors,Running,Swifttech,281.76,109.7,422,1
+PROD-0324,Swifttech Non-Fiction T786,Books & Media,Non-Fiction,Stylemax,42.32,28.28,444,0
+PROD-0325,Funzone Storage N673,Home & Kitchen,Storage,Elitegear,495.26,323.55,43,1
+PROD-0326,Techpro Fiction Q254,Books & Media,Fiction,Stylemax,77.03,29.42,121,0
+PROD-0327,Ecosmart Board Games O843,Toys & Games,Board Games,Luxeline,167.38,78.62,144,0
+PROD-0328,Glowup Action Figures Y501,Toys & Games,Action Figures,Homecomfort,53.86,33.73,373,1
+PROD-0329,Glowup Board Games S786,Toys & Games,Board Games,Activelife,113.89,68.77,486,1
+PROD-0330,Stylemax Fitness Equipment P780,Sports & Outdoors,Fitness Equipment,Primechoice,477.86,285.15,484,1
+PROD-0331,Homecomfort Appliances U151,Home & Kitchen,Appliances,Funzone,282.62,180.04,61,1
+PROD-0332,Luxeline Storage I144,Home & Kitchen,Storage,Luxeline,816.76,376.43,11,1
+PROD-0333,Elitegear Puzzles S463,Toys & Games,Puzzles,Activelife,186.57,108.24,263,1
+PROD-0334,Luxeline Video Games H830,Toys & Games,Video Games,Elitegear,38.73,26.9,469,1
+PROD-0335,Valuemart Camping Gear D364,Sports & Outdoors,Camping Gear,Readmore,102.47,67.72,486,1
+PROD-0336,Valuemart Non-Fiction Z190,Books & Media,Non-Fiction,Stylemax,54.34,28.67,80,1
+PROD-0337,Ecosmart Cookware Z694,Home & Kitchen,Cookware,Readmore,852.12,525.87,426,1
+PROD-0338,Luxeline Decor N215,Home & Kitchen,Decor,Elitegear,742.18,276.41,442,1
+PROD-0339,Funzone Textbooks L537,Books & Media,Textbooks,Stylemax,25.78,15.15,258,1
+PROD-0340,Luxeline Cameras B606,Electronics,Cameras,Naturefirst,997,624.85,335,1
+PROD-0341,Readmore Jeans R757,Clothing,Jeans,Naturefirst,159.59,88.29,180,1
+PROD-0342,Homecomfort Cycling H281,Sports & Outdoors,Cycling,Funzone,547.91,262.68,206,1
+PROD-0343,Swifttech Action Figures P390,Toys & Games,Action Figures,Techpro,149.12,102.36,200,0
+PROD-0344,Glowup Outdoor Toys V927,Toys & Games,Outdoor Toys,Swifttech,123.98,65.39,428,0
+PROD-0345,Luxeline Camping Gear W666,Sports & Outdoors,Camping Gear,Stylemax,547.79,301.26,15,1
+PROD-0346,Glowup Non-Fiction R329,Books & Media,Non-Fiction,Funzone,10.06,5.39,280,1
+PROD-0347,Luxeline Puzzles K840,Toys & Games,Puzzles,Luxeline,168.38,73.76,92,0
+PROD-0348,Valuemart Decor M462,Home & Kitchen,Decor,Swifttech,848.16,489.47,125,1
+PROD-0349,Funzone Makeup D897,Beauty & Health,Makeup,Techpro,83.59,33.05,166,1
+PROD-0350,Naturefirst Storage O694,Home & Kitchen,Storage,Activelife,355.06,184.57,388,0
+PROD-0351,Readmore Cameras Z979,Electronics,Cameras,Primechoice,1588.91,984.84,493,1
+PROD-0352,Valuemart Furniture Z774,Home & Kitchen,Furniture,Activelife,51.16,29.63,362,1
+PROD-0353,Swifttech Activewear V756,Clothing,Activewear,Valuemart,121.22,72.36,145,1
+PROD-0354,Glowup Makeup M286,Beauty & Health,Makeup,Glowup,125.37,53.61,234,1
+PROD-0355,Stylemax Running J755,Sports & Outdoors,Running,Stylemax,177.53,93.32,465,1
+PROD-0356,Primechoice Tablets B719,Electronics,Tablets,Luxeline,267.78,120.17,43,1
+PROD-0357,Activelife Non-Fiction N818,Books & Media,Non-Fiction,Funzone,50.03,33.55,327,1
+PROD-0358,Techpro Makeup U389,Beauty & Health,Makeup,Primechoice,142.27,54.7,385,1
+PROD-0359,Elitegear Magazines T485,Books & Media,Magazines,Elitegear,76.58,44.99,413,1
+PROD-0360,Naturefirst Furniture M659,Home & Kitchen,Furniture,Urbantrend,268.38,138.39,438,1
+PROD-0361,Primechoice Audiobooks H837,Books & Media,Audiobooks,Urbantrend,41.59,28.07,249,1
+PROD-0362,Valuemart Activewear I726,Clothing,Activewear,Techpro,133.79,71.81,420,1
+PROD-0363,Glowup Fiction N126,Books & Media,Fiction,Funzone,33.51,17.89,419,1
+PROD-0364,Techpro Activewear I563,Clothing,Activewear,Swifttech,90.88,49.1,16,0
+PROD-0365,Naturefirst Cameras Q419,Electronics,Cameras,Valuemart,1340.82,678.64,240,1
+PROD-0366,Naturefirst Bedding E166,Home & Kitchen,Bedding,Homecomfort,281.3,132.74,338,1
+PROD-0367,Valuemart Jackets O111,Clothing,Jackets,Valuemart,172.85,81.17,233,1
+PROD-0368,Readmore Action Figures E674,Toys & Games,Action Figures,Elitegear,22.19,12.4,231,1
+PROD-0369,Techpro Bedding K204,Home & Kitchen,Bedding,Ecosmart,521.62,259.63,116,1
+PROD-0370,Readmore Laptops M245,Electronics,Laptops,Urbantrend,1964.14,783.06,188,0
+PROD-0371,Luxeline Supplements F464,Beauty & Health,Supplements,Naturefirst,30.5,15.24,452,0
+PROD-0372,Glowup Furniture S878,Home & Kitchen,Furniture,Urbantrend,125.9,79.6,461,0
+PROD-0373,Glowup Makeup H945,Beauty & Health,Makeup,Urbantrend,48.44,33.6,290,1
+PROD-0374,Luxeline Puzzles U516,Toys & Games,Puzzles,Homecomfort,185.15,66.52,132,1
+PROD-0375,Ecosmart Video Games I655,Toys & Games,Video Games,Techpro,15.85,10.13,391,1
+PROD-0376,Ecosmart Skincare R228,Beauty & Health,Skincare,Stylemax,39.52,16.84,332,1
+PROD-0377,Homecomfort Puzzles A614,Toys & Games,Puzzles,Readmore,124.46,84.4,29,1
+PROD-0378,Elitegear Fitness Equipment S908,Sports & Outdoors,Fitness Equipment,Glowup,51.76,19.8,352,1
+PROD-0379,Activelife Magazines Y327,Books & Media,Magazines,Urbantrend,14.29,7.35,229,1
+PROD-0380,Ecosmart Headphones I647,Electronics,Headphones,Homecomfort,797.59,417.62,215,1
+PROD-0381,Readmore Storage M645,Home & Kitchen,Storage,Naturefirst,206.57,74.25,106,1
+PROD-0382,Valuemart Bedding W613,Home & Kitchen,Bedding,Stylemax,664.9,456.96,174,1
+PROD-0383,Readmore Smartwatches H728,Electronics,Smartwatches,Urbantrend,1456.98,540.88,105,1
+PROD-0384,Ecosmart Team Sports B546,Sports & Outdoors,Team Sports,Homecomfort,574.4,208.46,31,0
+PROD-0385,Readmore Team Sports E364,Sports & Outdoors,Team Sports,Swifttech,313.05,210.34,78,1
+PROD-0386,Elitegear Women'S Dresses M591,Clothing,Women'S Dresses,Funzone,74.23,47.99,47,1
+PROD-0387,Activelife Bedding E870,Home & Kitchen,Bedding,Glowup,264.96,148.42,346,0
+PROD-0388,Valuemart Cookware Q555,Home & Kitchen,Cookware,Readmore,618.29,355.69,414,1
+PROD-0389,Ecosmart Furniture T689,Home & Kitchen,Furniture,Activelife,850.71,464.43,291,1
+PROD-0390,Glowup Puzzles C535,Toys & Games,Puzzles,Elitegear,130.37,62.91,80,1
+PROD-0391,Ecosmart Fitness Equipment A738,Sports & Outdoors,Fitness Equipment,Swifttech,351.4,132.71,432,1
+PROD-0392,Swifttech Tablets C191,Electronics,Tablets,Activelife,989.93,565.58,333,1
+PROD-0393,Stylemax Skincare J175,Beauty & Health,Skincare,Luxeline,56.31,37.7,75,1
+PROD-0394,Luxeline Camping Gear G949,Sports & Outdoors,Camping Gear,Valuemart,82.93,45.59,328,1
+PROD-0395,Ecosmart Jackets D700,Clothing,Jackets,Funzone,297.56,131.23,288,1
+PROD-0396,Ecosmart Makeup Y842,Beauty & Health,Makeup,Valuemart,22.86,8.04,46,0
+PROD-0397,Techpro Makeup H466,Beauty & Health,Makeup,Valuemart,142.75,87.98,323,1
+PROD-0398,Valuemart Activewear V873,Clothing,Activewear,Elitegear,196.87,84.36,417,1
+PROD-0399,Funzone Makeup T755,Beauty & Health,Makeup,Naturefirst,130.54,50.06,449,1
+PROD-0400,Techpro Fitness Equipment F940,Sports & Outdoors,Fitness Equipment,Elitegear,424.52,213.2,317,1
+PROD-0401,Glowup Skincare G831,Beauty & Health,Skincare,Glowup,71.01,27.78,351,1
+PROD-0402,Valuemart Women'S Dresses N210,Clothing,Women'S Dresses,Homecomfort,104.94,38.97,98,1
+PROD-0403,Elitegear Cameras H318,Electronics,Cameras,Techpro,241.39,126.39,408,1
+PROD-0404,Homecomfort Furniture P836,Home & Kitchen,Furniture,Urbantrend,245.72,143.39,432,1
+PROD-0405,Naturefirst Fitness Equipment N100,Sports & Outdoors,Fitness Equipment,Homecomfort,510.19,342.24,141,1
+PROD-0406,Ecosmart Fiction K291,Books & Media,Fiction,Techpro,51.95,33.14,94,1
+PROD-0407,Primechoice Furniture H144,Home & Kitchen,Furniture,Funzone,49.74,31.15,122,1
+PROD-0408,Ecosmart Jeans I428,Clothing,Jeans,Elitegear,74.39,34.91,195,1
+PROD-0409,Stylemax Men'S Shirts R623,Clothing,Men'S Shirts,Stylemax,125.25,57.09,376,1
+PROD-0410,Luxeline Bedding D510,Home & Kitchen,Bedding,Naturefirst,750.97,456.16,42,1
+PROD-0411,Urbantrend Fragrances K898,Beauty & Health,Fragrances,Techpro,83.35,31.47,270,1
+PROD-0412,Valuemart Men'S Shirts W122,Clothing,Men'S Shirts,Activelife,223.26,82.9,361,0
+PROD-0413,Activelife Cycling F468,Sports & Outdoors,Cycling,Luxeline,169.08,86.52,460,1
+PROD-0414,Primechoice Textbooks I868,Books & Media,Textbooks,Readmore,68.44,47.88,57,1
+PROD-0415,Luxeline Makeup J607,Beauty & Health,Makeup,Funzone,60.78,36.46,409,1
+PROD-0416,Ecosmart Smartwatches E368,Electronics,Smartwatches,Glowup,1830.39,650.46,98,1
+PROD-0417,Valuemart Fitness Equipment D731,Sports & Outdoors,Fitness Equipment,Readmore,281.74,102.96,229,1
+PROD-0418,Techpro Magazines D539,Books & Media,Magazines,Glowup,73.72,31.35,380,1
+PROD-0419,Swifttech Smartwatches K765,Electronics,Smartwatches,Primechoice,1931.41,994.6,389,1
+PROD-0420,Urbantrend Board Games B993,Toys & Games,Board Games,Ecosmart,84.37,35.63,28,1
+PROD-0421,Luxeline Outdoor Toys G813,Toys & Games,Outdoor Toys,Elitegear,54.35,30.56,235,1
+PROD-0422,Activelife Makeup J380,Beauty & Health,Makeup,Activelife,54.35,30.28,103,1
+PROD-0423,Glowup Women'S Dresses A906,Clothing,Women'S Dresses,Glowup,120.51,61.39,270,1
+PROD-0424,Activelife Furniture S526,Home & Kitchen,Furniture,Glowup,141.27,78.35,57,1
+PROD-0425,Readmore Furniture M965,Home & Kitchen,Furniture,Activelife,299.09,136.38,205,1
+PROD-0426,Readmore Jeans C581,Clothing,Jeans,Primechoice,267.92,133.28,3,0
+PROD-0427,Readmore Haircare Y858,Beauty & Health,Haircare,Readmore,10.25,6.93,165,1
+PROD-0428,Stylemax Activewear P865,Clothing,Activewear,Luxeline,99.13,66.92,24,1
+PROD-0429,Glowup Women'S Dresses C890,Clothing,Women'S Dresses,Primechoice,30.36,14.51,21,1
+PROD-0430,Activelife Outdoor Toys Q229,Toys & Games,Outdoor Toys,Primechoice,151.77,100.49,34,1
+PROD-0431,Glowup Audiobooks W364,Books & Media,Audiobooks,Stylemax,77.09,53.11,490,1
+PROD-0432,Valuemart Audiobooks T651,Books & Media,Audiobooks,Readmore,52.39,30.12,356,1
+PROD-0433,Funzone Action Figures S871,Toys & Games,Action Figures,Activelife,164.53,65.96,76,1
+PROD-0434,Ecosmart Haircare R745,Beauty & Health,Haircare,Naturefirst,31.78,17.57,312,1
+PROD-0435,Naturefirst Fitness Equipment B659,Sports & Outdoors,Fitness Equipment,Valuemart,215.27,112.89,235,1
+PROD-0436,Primechoice Bedding R846,Home & Kitchen,Bedding,Stylemax,208.63,103.94,145,1
+PROD-0437,Homecomfort Decor A987,Home & Kitchen,Decor,Swifttech,625.59,406.77,312,1
+PROD-0438,Luxeline Men'S Shirts M572,Clothing,Men'S Shirts,Readmore,104.46,39.43,211,1
+PROD-0439,Readmore Haircare R248,Beauty & Health,Haircare,Activelife,84.95,59.33,420,1
+PROD-0440,Stylemax Haircare D378,Beauty & Health,Haircare,Ecosmart,52.84,20.43,13,1
+PROD-0441,Glowup Storage C553,Home & Kitchen,Storage,Stylemax,731.21,324.1,372,1
+PROD-0442,Stylemax Audiobooks I523,Books & Media,Audiobooks,Urbantrend,76,43.69,279,1
+PROD-0443,Activelife Decor Q968,Home & Kitchen,Decor,Readmore,855.76,444.84,273,1
+PROD-0444,Luxeline Appliances D906,Home & Kitchen,Appliances,Readmore,889.6,335.76,435,1
+PROD-0445,Naturefirst Haircare H959,Beauty & Health,Haircare,Valuemart,140.97,91.54,207,1
+PROD-0446,Elitegear Skincare K737,Beauty & Health,Skincare,Swifttech,70.72,40.93,244,1
+PROD-0447,Readmore Team Sports F503,Sports & Outdoors,Team Sports,Readmore,122.27,83.66,352,1
+PROD-0448,Elitegear Running U485,Sports & Outdoors,Running,Valuemart,52.91,36.64,433,1
+PROD-0449,Glowup Audiobooks I659,Books & Media,Audiobooks,Valuemart,20.64,14.36,44,1
+PROD-0450,Techpro Audiobooks N731,Books & Media,Audiobooks,Elitegear,8.45,4.44,147,1
+PROD-0451,Glowup Jackets V651,Clothing,Jackets,Stylemax,132.7,49.02,261,1
+PROD-0452,Homecomfort Cycling T924,Sports & Outdoors,Cycling,Luxeline,583.86,380.95,34,1
+PROD-0453,Homecomfort Makeup H815,Beauty & Health,Makeup,Primechoice,123.73,71.86,168,1
+PROD-0454,Naturefirst Magazines S505,Books & Media,Magazines,Ecosmart,69.49,44.79,200,1
+PROD-0455,Homecomfort Bedding W733,Home & Kitchen,Bedding,Funzone,849.75,373.09,326,1
+PROD-0456,Readmore Audiobooks R550,Books & Media,Audiobooks,Glowup,61.3,33.47,107,1
+PROD-0457,Swifttech Textbooks J618,Books & Media,Textbooks,Techpro,47.58,29.65,320,1
+PROD-0458,Techpro Fitness Equipment M680,Sports & Outdoors,Fitness Equipment,Swifttech,353.71,220.78,431,1
+PROD-0459,Funzone Camping Gear J805,Sports & Outdoors,Camping Gear,Activelife,534.23,303.66,254,1
+PROD-0460,Swifttech Decor C435,Home & Kitchen,Decor,Valuemart,52.08,25.77,213,1
+PROD-0461,Funzone Decor K702,Home & Kitchen,Decor,Swifttech,243.64,117.63,140,1
+PROD-0462,Readmore Action Figures I421,Toys & Games,Action Figures,Readmore,172.07,99.26,394,1
+PROD-0463,Readmore Women'S Dresses Z775,Clothing,Women'S Dresses,Techpro,244.67,121.89,199,1
+PROD-0464,Primechoice Makeup B213,Beauty & Health,Makeup,Primechoice,137.7,90.92,478,1
+PROD-0465,Activelife Headphones D728,Electronics,Headphones,Activelife,1896.55,1212.88,168,1
+PROD-0466,Homecomfort Audiobooks E839,Books & Media,Audiobooks,Activelife,20.84,8.64,36,1
+PROD-0467,Naturefirst Jeans T795,Clothing,Jeans,Elitegear,299.96,141.28,55,1
+PROD-0468,Readmore Outdoor Toys F159,Toys & Games,Outdoor Toys,Techpro,29.78,12.85,8,1
+PROD-0469,Elitegear Supplements V899,Beauty & Health,Supplements,Urbantrend,88.32,56.77,291,1
+PROD-0470,Ecosmart Women'S Dresses P469,Clothing,Women'S Dresses,Elitegear,118.57,75.21,46,1
+PROD-0471,Activelife Jeans H813,Clothing,Jeans,Swifttech,153.76,104.69,383,1
+PROD-0472,Urbantrend Laptops M811,Electronics,Laptops,Ecosmart,690.52,403.59,32,1
+PROD-0473,Elitegear Team Sports B459,Sports & Outdoors,Team Sports,Ecosmart,93.71,45.89,376,1
+PROD-0474,Elitegear Audiobooks D172,Books & Media,Audiobooks,Naturefirst,60.97,35.78,198,1
+PROD-0475,Techpro Smartphones P180,Electronics,Smartphones,Funzone,1315.23,776.94,377,1
+PROD-0476,Activelife Cycling N799,Sports & Outdoors,Cycling,Elitegear,99.36,63.4,480,1
+PROD-0477,Techpro Fiction X163,Books & Media,Fiction,Primechoice,54.16,37.57,75,1
+PROD-0478,Urbantrend Non-Fiction H952,Books & Media,Non-Fiction,Urbantrend,27.99,11.27,83,1
+PROD-0479,Naturefirst Haircare T650,Beauty & Health,Haircare,Homecomfort,60.99,29.93,49,1
+PROD-0480,Swifttech Makeup Y889,Beauty & Health,Makeup,Funzone,65.47,36.46,212,1
+PROD-0481,Homecomfort Tablets R926,Electronics,Tablets,Naturefirst,469.31,246.77,483,1
+PROD-0482,Urbantrend Team Sports M312,Sports & Outdoors,Team Sports,Readmore,81.14,34.92,94,1
+PROD-0483,Glowup Outdoor Toys N421,Toys & Games,Outdoor Toys,Glowup,71.72,47.61,18,1
+PROD-0484,Naturefirst Men'S Shirts H520,Clothing,Men'S Shirts,Activelife,73.7,36.77,182,1
+PROD-0485,Naturefirst Furniture W763,Home & Kitchen,Furniture,Activelife,540.83,259.09,471,1
+PROD-0486,Readmore Smartphones E202,Electronics,Smartphones,Funzone,1660.3,656.2,468,1
+PROD-0487,Activelife Shoes Q693,Clothing,Shoes,Elitegear,114.15,74.82,210,1
+PROD-0488,Valuemart Supplements I435,Beauty & Health,Supplements,Readmore,43.06,17.6,111,1
+PROD-0489,Valuemart Appliances L713,Home & Kitchen,Appliances,Activelife,163.87,89.38,178,1
+PROD-0490,Swifttech Storage B488,Home & Kitchen,Storage,Funzone,816.97,336.22,57,1
+PROD-0491,Funzone Jeans P107,Clothing,Jeans,Luxeline,95.84,47.6,48,1
+PROD-0492,Elitegear Fiction B125,Books & Media,Fiction,Naturefirst,7.22,3.64,259,1
+PROD-0493,Glowup Tablets T771,Electronics,Tablets,Primechoice,1710.6,725.17,85,1
+PROD-0494,Homecomfort Audiobooks U686,Books & Media,Audiobooks,Techpro,54.56,37.36,0,1
+PROD-0495,Valuemart Women'S Dresses J926,Clothing,Women'S Dresses,Naturefirst,229.83,127.72,410,1
+PROD-0496,Funzone Puzzles E405,Toys & Games,Puzzles,Activelife,123.31,48.23,360,1
+PROD-0497,Swifttech Activewear Q694,Clothing,Activewear,Elitegear,91.63,47.3,149,1
+PROD-0498,Naturefirst Non-Fiction I283,Books & Media,Non-Fiction,Naturefirst,48.24,30.78,362,1
+PROD-0499,Activelife Activewear B400,Clothing,Activewear,Urbantrend,148.97,57.92,358,1
+PROD-0500,Ecosmart Fragrances M484,Beauty & Health,Fragrances,Stylemax,32.23,14.86,478,1

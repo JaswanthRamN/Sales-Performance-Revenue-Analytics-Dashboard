@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Sales Performance Dashboard",
+    "description": "Executive, customer, product and regional performance report."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1e6fa58d-b378-47c2-b29e-4fb4e52f7fa2"
+  }
+}

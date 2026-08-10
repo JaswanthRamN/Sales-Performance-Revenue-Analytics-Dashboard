@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Sales Performance Semantic Model",
+    "description": "Import model for the Sales Performance Power BI dashboard."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6ed97cb0-32f0-4d89-8d4f-c19924c4ca6a"
+  }
+}

@@ -1,0 +1,36 @@
+table CohortRetention
+
+	column 'Cohort Month'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+	column 'Months Since First Purchase'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: period
+
+	column 'Customers'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: customers
+
+	column 'Cohort Size'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: cohort_size
+
+	column 'Retention Pct'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: retention_pct
+
+	partition CohortRetention = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\abhig\Desktop\Jaswanth project\Sales-Performance-Revenue-Analytics-Dashboard\data\processed\powerbi\cohort_retention.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"cohort_month", type text}, {"period", Int64.Type}, {"customers", Int64.Type}, {"cohort_size", Int64.Type}, {"retention_pct", type number}}, "en-US")
+			in
+				Typed

@@ -1,0 +1,17 @@
+table Channels
+
+	column 'Channel'
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: channel
+
+	partition Channels = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\abhig\Desktop\Jaswanth project\Sales-Performance-Revenue-Analytics-Dashboard\data\processed\powerbi\dim_channels.csv"), [Delimiter=",", Columns=1, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"channel", type text}}, "en-US")
+			in
+				Typed

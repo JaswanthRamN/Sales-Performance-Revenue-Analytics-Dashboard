@@ -2,6 +2,12 @@
 
 This folder contains the implementation resources for the Power BI dashboards.
 
+## Actual Power BI Project
+
+- `powerbi/SalesPerformance.pbip` — openable Power BI Project containing the semantic model and five implemented report pages.
+- `powerbi/README.md` — refresh instructions, implemented pages, model row counts, and generated visual inventory.
+- `../python/build_powerbi_project.py` — reproducibly rebuilds the PBIP and dashboard-ready CSV extracts from `data/sales_analytics.db`.
+
 ## Executive Dashboard
 
 - `Executive_Dashboard_Specification.md` — page layout, visual selections, formatting, filters, and navigation.
@@ -20,9 +26,7 @@ This folder contains the implementation resources for the Power BI dashboards.
 
 ## Quick start
 
-1. Import `executive-theme.json` from **View > Themes > Browse for themes** in Power BI Desktop.
-2. Create the Date table and measures from `Executive_Dashboard_Measures.dax`.
-3. Build the page using `Executive_Dashboard_Specification.md` as the layout guide.
-4. Validate Revenue, Orders, Profit, and AOV against the source database before publishing.
-5. Create the Customer Insights pages using `Customer_Insights_Dashboard_Specification.md` and `Customer_Insights_Measures.dax`.
-6. Create the Product and Regional pages using `Product_Regional_Performance_Dashboard_Specification.md` and `Product_Regional_Performance_Measures.dax`.
+1. Open `powerbi/SalesPerformance.pbip` in Power BI Desktop.
+2. Select **Refresh** to load the generated CSV extracts if Power BI does not refresh automatically.
+3. If the repository has moved, run `python/build_powerbi_project.py` with Python and reopen the PBIP.
+4. Use the specification and standalone DAX files as documentation for further customization.

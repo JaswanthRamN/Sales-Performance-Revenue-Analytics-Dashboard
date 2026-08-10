@@ -1,0 +1,114 @@
+table Customers
+
+	column 'Customer ID'
+		dataType: string
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column 'Customer Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_name
+
+	column 'Region'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: region
+
+	column 'State'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+
+	column 'State Location'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state_location
+
+	column 'City'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: city
+
+	column 'Country'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: country
+
+	column 'Customer Segment'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+	column 'Registration Date'
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: registration_date
+
+	column 'Is Active'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_active
+
+	column 'First Purchase Date'
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: first_purchase_date
+
+	column 'Last Purchase Date'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: last_purchase_date
+
+	column 'Lifetime Order Count'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: lifetime_order_count
+
+	column 'RFM Segment'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: rfm_segment
+
+	column 'RFM Frequency'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: rfm_frequency
+
+	column 'RFM Monetary'
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: rfm_monetary
+
+	column 'RFM Recency Days'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: rfm_recency_days
+
+	column 'Churn Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: churn_status
+
+	column 'Days Since Last Order'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: days_since_last_order
+
+	partition Customers = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\abhig\Desktop\Jaswanth project\Sales-Performance-Revenue-Analytics-Dashboard\data\processed\powerbi\dim_customers.csv"), [Delimiter=",", Columns=19, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"customer_id", type text}, {"customer_name", type text}, {"region", type text}, {"state", type text}, {"state_location", type text}, {"city", type text}, {"country", type text}, {"customer_segment", type text}, {"registration_date", type date}, {"is_active", Int64.Type}, {"first_purchase_date", type date}, {"last_purchase_date", type date}, {"lifetime_order_count", Int64.Type}, {"rfm_segment", type text}, {"rfm_frequency", Int64.Type}, {"rfm_monetary", Currency.Type}, {"rfm_recency_days", Int64.Type}, {"churn_status", type text}, {"days_since_last_order", Int64.Type}}, "en-US")
+			in
+				Typed
