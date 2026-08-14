@@ -1,88 +1,100 @@
 # Sales Performance & Revenue Analytics Dashboard
 
-## Overview
+An end-to-end retail analytics portfolio project that converts synthetic sales data into governed datasets, SQL analysis, customer insights, and a five-page Power BI report.
 
-End-to-end analytics solution that transforms raw sales data into actionable insights through interactive dashboards, enabling data-driven decision-making for revenue optimization.
+## What this project delivers
 
-## Tech Stack
+- Data generation, quality assessment, cleaning, and SQLite loading in Python.
+- Revenue, product, regional, and customer-lifecycle analysis in SQL.
+- A Power BI Project (PBIP) with Executive, Customer, Retention & Churn, Product, and Regional pages.
+- Business requirements, data dictionary, final project report, and leadership presentation outline.
 
-| Tool | Purpose |
-|------|---------|
-| Python (Pandas) | Data cleaning, transformation & analysis |
-| SQL | Data extraction & querying |
-| Power BI | Interactive dashboard & visualizations |
-| Excel | Ad-hoc analysis & stakeholder reports |
-| JIRA | Project management & task tracking |
+> **Data note:** the retail data in this repository is generated for demonstration and portfolio use. It is not production or customer data.
 
-## Project Structure
+## Tech stack
 
+| Tool | Use |
+| --- | --- |
+| Python, Pandas, NumPy | Data generation, cleaning, analytics |
+| SQLite, SQLAlchemy, SQL | Data storage, validation, and analysis |
+| Power BI, DAX | Semantic model and interactive reporting |
+| Markdown | Project documentation and executive communication |
+
+## Repository structure
+
+```text
+├── dashboard/       Power BI specifications, DAX, theme, and PBIP project
+├── data/            Raw, processed, analytics, and local SQLite data assets
+├── docs/            Requirements, dictionary, final report, and document index
+├── presentation/    Leadership presentation outline
+├── python/          Data generation, ETL, analytics, and PBIP builder scripts
+├── scripts/         Repeatable project validation commands
+├── sql/             Schema, validation, and analysis queries
+└── notebooks/       Optional exploratory analysis
 ```
-Sales-Performance-Revenue-Analytics-Dashboard/
-├── data/
-│   ├── raw/                # Original unmodified datasets
-│   └── processed/          # Cleaned & transformed data
-├── sql/                    # SQL queries & scripts
-├── python/                 # Python scripts for ETL & analysis
-├── notebooks/              # Jupyter notebooks for exploration
-├── dashboard/              # Power BI files & exports
-├── docs/                   # Documentation & data dictionaries
-├── jira/                   # Sprint plans & JIRA exports
-├── presentation/           # Final presentations & reports
-├── .gitignore
-├── LICENSE
-└── README.md
-```
 
-## Getting Started
+## Quick start
 
 ### Prerequisites
 
-- Python 3.9+
-- Power BI Desktop
-- SQL Server / PostgreSQL (or preferred RDBMS)
-- Microsoft Excel
+- Python 3.10+
+- Power BI Desktop with Power BI Project support (to open the report)
 
-### Setup
+### Set up the Python environment
 
-```bash
-# Clone the repository
-git clone git@github.com:JaswanthRamN/Sales-Performance-Revenue-Analytics-Dashboard.git
-cd Sales-Performance-Revenue-Analytics-Dashboard
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-venv\Scripts\activate     # Windows
-
-# Install dependencies
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-## Project Phases
+### Rebuild the analytical assets
 
-| Phase | Description | Status |
-|-------|-------------|--------|
-| Day 1 | Project Setup & Folder Structure | ✅ Complete |
-| Day 2 | Data Collection & Import | 🔲 Pending |
-| Day 3 | Data Cleaning (Python) | 🔲 Pending |
-| Day 4 | SQL Queries & Analysis | 🔲 Pending |
-| Day 5 | Power BI Dashboard Design | 🔲 Pending |
-| Day 6 | Insights & Recommendations | 🔲 Pending |
-| Day 7 | Final Presentation & Documentation | 🔲 Pending |
+Run these commands from the repository root. Each stage depends on the previous one.
 
-## Key Metrics & KPIs
+```powershell
+python python/generate_retail_data.py
+python python/data_quality_assessment.py
+python python/data_cleaning_pipeline.py
+python python/load_to_database.py --db sqlite
+python python/customer_analytics.py
+python python/build_powerbi_project.py
+```
 
-- Total Revenue & Revenue Growth (%)
-- Sales by Region / Product / Channel
-- Monthly & Quarterly Trends
-- Top Performing Products & Sales Reps
-- Customer Acquisition Cost (CAC)
-- Average Order Value (AOV)
+### Open the Power BI report
+
+Open [SalesPerformance.pbip](dashboard/powerbi/SalesPerformance.pbip) in Power BI Desktop. If the repository was moved or cloned to a different location, rebuild it first with `python python/build_powerbi_project.py` so the generated CSV paths are updated.
+
+## Report pages and KPIs
+
+| Page | Focus |
+| --- | --- |
+| Executive Overview | Revenue, orders, profit, average order value, monthly trend |
+| Customer Overview | Growth, segmentation, new vs. returning, top customers |
+| Retention & Churn | Cohorts, repeat purchase, active/churned customer risk |
+| Product Performance | Top products, category sales, margin |
+| Regional Performance | Revenue, profit, state and regional results |
+
+## Documentation
+
+Start with the [documentation index](docs/README.md). The Power BI-specific build and validation details are in [dashboard/powerbi/README.md](dashboard/powerbi/README.md).
+
+## Validation
+
+Run the lightweight structural checks with:
+
+```powershell
+.\scripts\validate_project.ps1
+```
+
+This validates Python syntax and the Power BI project metadata. Open and refresh the report in Power BI Desktop for final visual and data-refresh verification.
+
+## Limitations
+
+- Source and processed datasets are generated artifacts and are intentionally excluded from Git.
+- The PBIP uses generated absolute CSV paths; rebuild after moving the repository.
+- Power BI Desktop rendering and refresh must be validated locally.
 
 ## License
 
-This project is licensed under the MIT License – see the [LICENSE](LICENSE) file for details.
-
-## Author
-
-**JaswanthRamN** – [GitHub](https://github.com/JaswanthRamN)
+Licensed under the [MIT License](LICENSE).

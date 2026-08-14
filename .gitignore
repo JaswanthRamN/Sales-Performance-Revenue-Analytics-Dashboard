@@ -38,6 +38,8 @@ data/processed/*.parquet
 *.pbit
 dashboard/*.pbix
 dashboard/*.pbit
+**/.pbi/
+**/localSettings.json
 
 # ========================
 # Excel (temporary files)
