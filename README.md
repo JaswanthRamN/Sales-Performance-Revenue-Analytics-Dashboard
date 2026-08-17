@@ -78,6 +78,11 @@ Open [SalesPerformance.pbip](dashboard/powerbi/SalesPerformance.pbip) in Power B
 ## Documentation
 
 Start with the [documentation index](docs/README.md). The Power BI-specific build and validation details are in [dashboard/powerbi/README.md](dashboard/powerbi/README.md).
+Review [data lineage and release controls](docs/Data_Lineage.md) and the [KPI reconciliation policy](docs/KPI_Definitions_and_Reconciliation.md) before publishing results.
+
+## Portfolio visuals
+
+After final Power BI Desktop refresh and UAT, add the recommended report screenshots under [assets/screenshots](assets/screenshots/README.md). This makes the dashboard immediately reviewable by recruiters and stakeholders without requiring Power BI Desktop.
 
 ## Validation
 

@@ -22,6 +22,7 @@ import pandas as pd
 import numpy as np
 import os
 import sys
+import argparse
 from datetime import datetime, timedelta
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -35,8 +36,8 @@ PROCESSED_DIR = os.path.join(BASE_DIR, "data", "processed")
 OUTPUT_DIR = os.path.join(BASE_DIR, "data", "processed", "analytics")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-# Analysis reference date (last order date in dataset)
-REFERENCE_DATE = pd.Timestamp("2025-06-30")
+# Analysis reference date is set from the latest order date unless overridden.
+REFERENCE_DATE = None
 CHURN_THRESHOLD_DAYS = 90
 
 
@@ -58,6 +59,15 @@ def load_data():
         os.path.join(PROCESSED_DIR, "order_items_clean.csv")
     )
     return customers, orders, order_items
+
+
+def set_reference_date(orders, override=None):
+    """Set the analysis snapshot date from an override or the latest order date."""
+    global REFERENCE_DATE
+    REFERENCE_DATE = pd.Timestamp(override) if override else orders["order_date"].max()
+    if pd.isna(REFERENCE_DATE):
+        raise ValueError("Cannot determine a reference date because no order dates were found.")
+    return REFERENCE_DATE
 
 
 # ==============================================================================
@@ -461,6 +471,12 @@ def analyze_rfm(customers, orders, order_items):
 # ==============================================================================
 
 def main():
+    parser = argparse.ArgumentParser(description="Create customer lifecycle analytics extracts.")
+    parser.add_argument(
+        "--reference-date",
+        help="Optional analysis snapshot date in YYYY-MM-DD format. Defaults to the latest order date.",
+    )
+    args = parser.parse_args()
     print("=" * 60)
     print("  CUSTOMER ANALYTICS")
     print("  Sales Performance & Revenue Analytics Dashboard")
@@ -469,6 +485,7 @@ def main():
     
     # Load data
     customers, orders, order_items = load_data()
+    set_reference_date(orders, args.reference_date)
     print(f"  Customers: {len(customers):,} | Orders: {len(orders):,} | Items: {len(order_items):,}")
     
     # Run analyses

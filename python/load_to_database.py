@@ -79,26 +79,16 @@ def get_engine(db_type="sqlite"):
     """
     if db_type == "sqlite":
         return create_engine(f"sqlite:///{SQLITE_PATH}", echo=False)
-    
-    elif db_type == "postgresql":
-        # Update these values for your environment
-        return create_engine(
-            "postgresql://username:password@localhost:5432/sales_analytics"
-        )
-    
-    elif db_type == "mysql":
-        return create_engine(
-            "mysql+pymysql://username:password@localhost:3306/sales_analytics"
-        )
-    
-    elif db_type == "sqlserver":
-        return create_engine(
-            "mssql+pyodbc://username:password@localhost/sales_analytics"
-            "?driver=ODBC+Driver+17+for+SQL+Server"
-        )
-    
-    else:
+    if db_type not in {"postgresql", "mysql", "sqlserver"}:
         raise ValueError(f"Unsupported database type: {db_type}")
+
+    database_url = os.getenv("DATABASE_URL")
+    if not database_url:
+        raise ValueError(
+            "DATABASE_URL is required for non-SQLite connections. "
+            "Copy .env.example and provide a SQLAlchemy connection URL."
+        )
+    return create_engine(database_url, echo=False)
 
 
 # ==============================================================================
@@ -126,10 +116,7 @@ def create_schema(engine):
             clean_stmt = "\n".join(lines).strip()
             if not clean_stmt or clean_stmt.upper().startswith("CREATE DATABASE"):
                 continue
-            try:
-                conn.execute(text(clean_stmt))
-            except Exception as e:
-                print(f"    Warning: {e}")
+            conn.execute(text(clean_stmt))
     
     print("    ✓ Schema created successfully")
 
