@@ -31,6 +31,7 @@ DEFINITION_DIR = REPORT_DIR / "definition"
 PAGES_DIR = DEFINITION_DIR / "pages"
 TABLES_DIR = MODEL_DIR / "definition" / "tables"
 THEME_FILE = "ExecutiveNavyTeal-a10b20c3.json"
+MEASURES_TABLE = "KpiMeasures"
 
 
 def write_text(path: Path, content: str) -> None:
@@ -48,6 +49,15 @@ def read_csv_index(path: Path, key: str) -> dict[str, dict[str, str]]:
         return {row[key]: row for row in csv.DictReader(handle)}
 
 
+def csv_value(column: str, value: Any) -> Any:
+    """Format date columns as ISO dates so Power BI can import them as type date."""
+    if value is None:
+        return ""
+    if column == "date" or column.endswith("_date"):
+        return str(value)[:10]
+    return value
+
+
 def export_query(connection: sqlite3.Connection, query: str, path: Path) -> int:
     cursor = connection.execute(query)
     headers = [item[0] for item in cursor.description]
@@ -57,7 +67,7 @@ def export_query(connection: sqlite3.Connection, query: str, path: Path) -> int:
         writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(headers)
         for row in cursor:
-            writer.writerow(row)
+            writer.writerow([csv_value(header, value) for header, value in zip(headers, row)])
             count += 1
     return count
 
@@ -217,10 +227,10 @@ def build_extracts() -> dict[str, int]:
                     row["city"],
                     "United States",
                     row["customer_segment"],
-                    row["registration_date"],
+                    csv_value("registration_date", row["registration_date"]),
                     row["is_active"],
-                    stats.get("first_purchase_date", ""),
-                    stats.get("last_purchase_date", ""),
+                    csv_value("first_purchase_date", stats.get("first_purchase_date", "")),
+                    csv_value("last_purchase_date", stats.get("last_purchase_date", "")),
                     stats.get("lifetime_order_count", 0),
                     rfm_row.get("rfm_segment", "Unclassified"),
                     rfm_row.get("frequency", 0),
@@ -419,7 +429,7 @@ def build_semantic_model() -> set[str]:
         "FactSales",
         "FactRefunds",
         "CohortRetention",
-        "Measures",
+        MEASURES_TABLE,
     ]
     model_lines = [
         "model Model",
@@ -558,34 +568,43 @@ def build_semantic_model() -> set[str]:
     relationships = """relationship 'Sales Date'
 \tfromColumn: FactSales.'Order Date'
 \ttoColumn: Date.Date
+\tcrossFilteringBehavior: oneDirection
 
 relationship 'Refund Date'
 \tfromColumn: FactRefunds.'Return Date'
 \ttoColumn: Date.Date
+\tcrossFilteringBehavior: oneDirection
 
 relationship 'Sales Customer'
 \tfromColumn: FactSales.'Customer ID'
 \ttoColumn: Customers.'Customer ID'
+\tcrossFilteringBehavior: oneDirection
 
 relationship 'Refund Customer'
 \tfromColumn: FactRefunds.'Customer ID'
 \ttoColumn: Customers.'Customer ID'
+\tcrossFilteringBehavior: oneDirection
 
 relationship 'Sales Product'
 \tfromColumn: FactSales.'Product ID'
 \ttoColumn: Products.'Product ID'
+\tcrossFilteringBehavior: oneDirection
 
 relationship 'Refund Product'
 \tfromColumn: FactRefunds.'Product ID'
 \ttoColumn: Products.'Product ID'
+\tcrossFilteringBehavior: oneDirection
 
 relationship 'Sales Channel'
 \tfromColumn: FactSales.Channel
 \ttoColumn: Channels.Channel
+\tcrossFilteringBehavior: oneDirection
 
 relationship 'Refund Channel'
 \tfromColumn: FactRefunds.Channel
-\ttoColumn: Channels.Channel"""
+\ttoColumn: Channels.Channel
+\tcrossFilteringBehavior: oneDirection
+    """
     write_text(MODEL_DIR / "definition" / "relationships.tmdl", relationships)
 
     money = "$#,##0;($#,##0);$0"
@@ -631,7 +650,7 @@ relationship 'Refund Channel'
         ("Selling Products", "DISTINCTCOUNT ( FactSales[Product ID] )", count),
         ("Geographic Customers", 'CALCULATE ( DISTINCTCOUNT ( FactSales[Customer ID] ), FactSales[Customer ID] <> "GUEST" )', count),
     ]
-    measure_lines = ["table Measures"]
+    measure_lines = [f"table {MEASURES_TABLE}"]
     for name, expression, format_string in measure_defs:
         measure_lines.extend(
             [
@@ -647,12 +666,15 @@ relationship 'Refund Channel'
             "\t\tisHidden",
             "\t\tsourceColumn: [Dummy]",
             "",
-            "\tpartition Measures = calculated",
+            f"\tpartition {MEASURES_TABLE} = calculated",
             "\t\tmode: import",
             '\t\tsource = ROW ( "Dummy", BLANK () )',
         ]
     )
-    write_text(TABLES_DIR / "Measures.tmdl", "\n".join(measure_lines))
+    legacy_measures_file = TABLES_DIR / "Measures.tmdl"
+    if legacy_measures_file.exists():
+        legacy_measures_file.unlink()
+    write_text(TABLES_DIR / f"{MEASURES_TABLE}.tmdl", "\n".join(measure_lines))
     return {name for name, _, _ in measure_defs}
 
 
@@ -680,11 +702,11 @@ def measure_projection(name: str) -> dict[str, Any]:
     return {
         "field": {
             "Measure": {
-                "Expression": {"SourceRef": {"Entity": "Measures"}},
+                "Expression": {"SourceRef": {"Entity": MEASURES_TABLE}},
                 "Property": name,
             }
         },
-        "queryRef": f"Measures.{name}",
+        "queryRef": f"{MEASURES_TABLE}.{name}",
         "nativeQueryRef": name,
     }
 
@@ -1218,7 +1240,7 @@ def build_report(measures: set[str]) -> None:
     for visual_path in PAGES_DIR.rglob("visual.json"):
         content = json.loads(visual_path.read_text(encoding="utf-8"))
         serialized = json.dumps(content)
-        for marker in ('"Entity": "Measures", "Property": "',):
+        for marker in (f'"Entity": "{MEASURES_TABLE}", "Property": "',):
             start = 0
             while True:
                 index = serialized.find(marker, start)

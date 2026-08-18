@@ -1,41 +1,55 @@
 table Date
+	lineageTag: af04ffd9-123f-4ff1-b757-34260e852740
 	dataCategory: Time
 
-	column 'Date'
+	column Date
 		dataType: dateTime
 		isKey
+		formatString: Long Date
+		lineageTag: b7ec3f2c-37d2-44d0-9b41-f140762e8f14
 		summarizeBy: none
 		sourceColumn: date
 
-	column 'Year'
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
 		dataType: int64
+		lineageTag: fed29431-86e5-4126-996b-65b230afb470
 		summarizeBy: none
 		sourceColumn: year
 
-	column 'Quarter'
+	column Quarter
 		dataType: string
+		lineageTag: 90e08dc3-1a32-440d-96d1-fe7a6aa8a267
 		summarizeBy: none
 		sourceColumn: quarter
 
 	column 'Month Number'
 		dataType: int64
 		isHidden
+		lineageTag: 3a18b8cb-2ff1-4b53-90bf-c43c19c7e37d
 		summarizeBy: none
 		sourceColumn: month_number
 
 	column 'Month Name'
 		dataType: string
+		lineageTag: 70a08e18-3a87-4a0d-8330-7bd48773f0f0
 		summarizeBy: none
 		sourceColumn: month_name
 		sortByColumn: 'Month Number'
 
 	column 'Month Start'
 		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9623b792-4954-4280-b640-5c08d0a5a294
 		summarizeBy: none
 		sourceColumn: month_start
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'Month Year'
 		dataType: string
+		lineageTag: b4c91376-4c0f-4738-af6d-5c824d69e686
 		summarizeBy: none
 		sourceColumn: month_year
 		sortByColumn: 'Year Month Sort'
@@ -43,15 +57,17 @@ table Date
 	column 'Year Month Sort'
 		dataType: int64
 		isHidden
+		lineageTag: aeecbc9c-95bf-4695-a60c-4bbae588bbdc
 		summarizeBy: none
 		sourceColumn: year_month_sort
 
 	partition Date = m
 		mode: import
 		source =
-			let
-				Source = Csv.Document(File.Contents("C:\Users\abhig\Desktop\Jaswanth project\Sales-Performance-Revenue-Analytics-Dashboard\data\processed\powerbi\dim_date.csv"), [Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"year", Int64.Type}, {"quarter", type text}, {"month_number", Int64.Type}, {"month_name", type text}, {"month_start", type date}, {"month_year", type text}, {"year_month_sort", Int64.Type}}, "en-US")
-			in
-				Typed
+				let
+					Source = Csv.Document(File.Contents("C:\Users\abhig\Desktop\Jaswanth project\Sales-Performance-Revenue-Analytics-Dashboard\data\processed\powerbi\dim_date.csv"), [Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"year", Int64.Type}, {"quarter", type text}, {"month_number", Int64.Type}, {"month_name", type text}, {"month_start", type date}, {"month_year", type text}, {"year_month_sort", Int64.Type}}, "en-US")
+				in
+					Typed
+

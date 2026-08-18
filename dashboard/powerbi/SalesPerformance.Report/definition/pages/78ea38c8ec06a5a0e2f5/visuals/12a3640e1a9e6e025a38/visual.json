@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "Net Revenue"
                 }
               },
-              "queryRef": "Measures.Net Revenue",
+              "queryRef": "KpiMeasures.Net Revenue",
               "nativeQueryRef": "Net Revenue"
             },
             {
@@ -34,13 +34,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "Gross Profit after adjustments"
                 }
               },
-              "queryRef": "Measures.Gross Profit after adjustments",
+              "queryRef": "KpiMeasures.Gross Profit after adjustments",
               "nativeQueryRef": "Gross Profit after adjustments"
             },
             {
@@ -48,13 +48,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "Gross Margin %"
                 }
               },
-              "queryRef": "Measures.Gross Margin %",
+              "queryRef": "KpiMeasures.Gross Margin %",
               "nativeQueryRef": "Gross Margin %"
             },
             {
@@ -62,13 +62,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "Revenue Orders"
                 }
               },
-              "queryRef": "Measures.Revenue Orders",
+              "queryRef": "KpiMeasures.Revenue Orders",
               "nativeQueryRef": "Revenue Orders"
             },
             {
@@ -76,13 +76,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "Geographic Customers"
                 }
               },
-              "queryRef": "Measures.Geographic Customers",
+              "queryRef": "KpiMeasures.Geographic Customers",
               "nativeQueryRef": "Geographic Customers"
             }
           ]

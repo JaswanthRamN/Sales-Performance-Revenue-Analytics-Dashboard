@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "Purchasing Customers"
                 }
               },
-              "queryRef": "Measures.Purchasing Customers",
+              "queryRef": "KpiMeasures.Purchasing Customers",
               "nativeQueryRef": "Purchasing Customers"
             },
             {
@@ -34,13 +34,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "Customer Growth %"
                 }
               },
-              "queryRef": "Measures.Customer Growth %",
+              "queryRef": "KpiMeasures.Customer Growth %",
               "nativeQueryRef": "Customer Growth %"
             },
             {
@@ -48,13 +48,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "New Customers"
                 }
               },
-              "queryRef": "Measures.New Customers",
+              "queryRef": "KpiMeasures.New Customers",
               "nativeQueryRef": "New Customers"
             },
             {
@@ -62,13 +62,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "Returning Customers"
                 }
               },
-              "queryRef": "Measures.Returning Customers",
+              "queryRef": "KpiMeasures.Returning Customers",
               "nativeQueryRef": "Returning Customers"
             }
           ]

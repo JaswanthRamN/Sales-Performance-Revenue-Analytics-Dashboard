@@ -1,114 +1,171 @@
 table Customers
+	lineageTag: b7a9a2cc-3b55-4ddb-8d7a-645b75519fdf
 
 	column 'Customer ID'
 		dataType: string
 		isHidden
 		isKey
+		lineageTag: f5b330de-382d-46b1-99cd-73f6f7e2d75f
 		summarizeBy: none
 		sourceColumn: customer_id
 
 	column 'Customer Name'
 		dataType: string
+		lineageTag: fb69c064-61f9-400e-9084-f635ab923793
 		summarizeBy: none
 		sourceColumn: customer_name
 
-	column 'Region'
+	column Region
 		dataType: string
+		lineageTag: 6ab591aa-7b6c-40fd-9978-053b3808a75c
 		summarizeBy: none
 		sourceColumn: region
 
-	column 'State'
+	column State
 		dataType: string
+		lineageTag: a22dabb9-f823-4213-bd39-714b29bcdcc1
 		summarizeBy: none
 		sourceColumn: state
 
 	column 'State Location'
 		dataType: string
+		lineageTag: f1ddd93a-cf08-4b8d-8abc-fcca1cffc824
 		summarizeBy: none
 		sourceColumn: state_location
 
-	column 'City'
+	column City
 		dataType: string
+		lineageTag: 75da2978-a95e-4a64-b51d-774e0c98427f
 		summarizeBy: none
 		sourceColumn: city
 
-	column 'Country'
+	column Country
 		dataType: string
 		isHidden
+		lineageTag: 8aeb6da5-d54a-47e9-bbfe-431f972067d1
 		summarizeBy: none
 		sourceColumn: country
 
 	column 'Customer Segment'
 		dataType: string
+		lineageTag: d41f882a-509c-4063-8de4-5ccb48ab22fd
 		summarizeBy: none
 		sourceColumn: customer_segment
 
 	column 'Registration Date'
 		dataType: dateTime
 		isHidden
+		formatString: Long Date
+		lineageTag: 1ca61854-25b9-42e4-b85c-221b845fd2ef
 		summarizeBy: none
 		sourceColumn: registration_date
+
+		variation Variation
+			isDefault
+			relationship: cac74c9f-ac5f-4875-8653-6663c5fb0502
+			defaultHierarchy: LocalDateTable_644be2a7-570c-4cc5-a500-0369c4d8e9ce.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column 'Is Active'
 		dataType: int64
 		isHidden
-		summarizeBy: none
+		lineageTag: 13ef8a34-ea78-4184-86a8-a81460877b4d
+		summarizeBy: sum
 		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
 
 	column 'First Purchase Date'
 		dataType: dateTime
 		isHidden
+		formatString: Long Date
+		lineageTag: aa7af450-c641-4122-88a4-6882da23bff4
 		summarizeBy: none
 		sourceColumn: first_purchase_date
 
+		variation Variation
+			isDefault
+			relationship: a983cb3a-c5d0-4406-ba0e-a34d39256904
+			defaultHierarchy: LocalDateTable_92c8c08d-7afb-43dc-9948-da9caa956c26.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'Last Purchase Date'
 		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6093f66e-521f-4354-92eb-e87967bf7f04
 		summarizeBy: none
 		sourceColumn: last_purchase_date
 
+		variation Variation
+			isDefault
+			relationship: 36b2659d-e705-4f7f-8f9b-84cb3e90539a
+			defaultHierarchy: LocalDateTable_336fb38b-c1f9-4add-8187-bb54053e7a18.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'Lifetime Order Count'
 		dataType: int64
-		summarizeBy: none
+		lineageTag: 40e1fb5f-8d5f-492f-9fe0-adc7168651fb
+		summarizeBy: sum
 		sourceColumn: lifetime_order_count
+
+		annotation SummarizationSetBy = Automatic
 
 	column 'RFM Segment'
 		dataType: string
+		lineageTag: 089db880-e716-4eac-94c4-bd8e5a6ef590
 		summarizeBy: none
 		sourceColumn: rfm_segment
 
 	column 'RFM Frequency'
 		dataType: int64
 		isHidden
-		summarizeBy: none
+		lineageTag: 3253f990-4239-4c4e-bdc5-b79e1cf9f025
+		summarizeBy: sum
 		sourceColumn: rfm_frequency
+
+		annotation SummarizationSetBy = Automatic
 
 	column 'RFM Monetary'
 		dataType: decimal
 		isHidden
-		summarizeBy: none
+		lineageTag: 93c638ea-456d-4119-9839-d2377bb22f3d
+		summarizeBy: sum
 		sourceColumn: rfm_monetary
+
+		annotation SummarizationSetBy = Automatic
 
 	column 'RFM Recency Days'
 		dataType: int64
-		summarizeBy: none
+		lineageTag: 3052efa9-941d-45e4-bce6-9c25c8e92e4d
+		summarizeBy: sum
 		sourceColumn: rfm_recency_days
+
+		annotation SummarizationSetBy = Automatic
 
 	column 'Churn Status'
 		dataType: string
+		lineageTag: 7c8c25e5-7bbb-453b-95b7-e46fca94d952
 		summarizeBy: none
 		sourceColumn: churn_status
 
 	column 'Days Since Last Order'
 		dataType: int64
-		summarizeBy: none
+		lineageTag: 6dd3a345-22c1-4abe-97cd-9d09266fbb7b
+		summarizeBy: sum
 		sourceColumn: days_since_last_order
+
+		annotation SummarizationSetBy = Automatic
 
 	partition Customers = m
 		mode: import
 		source =
-			let
-				Source = Csv.Document(File.Contents("C:\Users\abhig\Desktop\Jaswanth project\Sales-Performance-Revenue-Analytics-Dashboard\data\processed\powerbi\dim_customers.csv"), [Delimiter=",", Columns=19, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				Typed = Table.TransformColumnTypes(Headers, {{"customer_id", type text}, {"customer_name", type text}, {"region", type text}, {"state", type text}, {"state_location", type text}, {"city", type text}, {"country", type text}, {"customer_segment", type text}, {"registration_date", type date}, {"is_active", Int64.Type}, {"first_purchase_date", type date}, {"last_purchase_date", type date}, {"lifetime_order_count", Int64.Type}, {"rfm_segment", type text}, {"rfm_frequency", Int64.Type}, {"rfm_monetary", Currency.Type}, {"rfm_recency_days", Int64.Type}, {"churn_status", type text}, {"days_since_last_order", Int64.Type}}, "en-US")
-			in
-				Typed
+				let
+					Source = Csv.Document(File.Contents("C:\Users\abhig\Desktop\Jaswanth project\Sales-Performance-Revenue-Analytics-Dashboard\data\processed\powerbi\dim_customers.csv"), [Delimiter=",", Columns=19, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"customer_id", type text}, {"customer_name", type text}, {"region", type text}, {"state", type text}, {"state_location", type text}, {"city", type text}, {"country", type text}, {"customer_segment", type text}, {"registration_date", type date}, {"is_active", Int64.Type}, {"first_purchase_date", type date}, {"last_purchase_date", type date}, {"lifetime_order_count", Int64.Type}, {"rfm_segment", type text}, {"rfm_frequency", Int64.Type}, {"rfm_monetary", Currency.Type}, {"rfm_recency_days", Int64.Type}, {"churn_status", type text}, {"days_since_last_order", Int64.Type}}, "en-US")
+				in
+					Typed
+

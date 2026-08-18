@@ -39,13 +39,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "New Customers"
                 }
               },
-              "queryRef": "Measures.New Customers",
+              "queryRef": "KpiMeasures.New Customers",
               "nativeQueryRef": "New Customers"
             },
             {
@@ -53,13 +53,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "Returning Customers"
                 }
               },
-              "queryRef": "Measures.Returning Customers",
+              "queryRef": "KpiMeasures.Returning Customers",
               "nativeQueryRef": "Returning Customers"
             }
           ]

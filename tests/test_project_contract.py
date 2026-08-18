@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import json
 import unittest
 from pathlib import Path
@@ -28,9 +29,28 @@ class ProjectContractTests(unittest.TestCase):
             with self.subTest(path=json_file.relative_to(ROOT)):
                 json.loads(json_file.read_text(encoding="utf-8"))
 
+    def test_power_bi_uses_supported_measure_table_name(self) -> None:
+        tables = ROOT / "dashboard" / "powerbi" / "SalesPerformance.SemanticModel" / "definition" / "tables"
+        model = (tables.parent / "model.tmdl").read_text(encoding="utf-8")
+        self.assertTrue((tables / "KpiMeasures.tmdl").is_file())
+        self.assertFalse((tables / "Measures.tmdl").exists())
+        self.assertIn("ref table KpiMeasures", model)
+        self.assertNotIn("ref table Measures", model)
+
     def test_sql_scripts_use_numeric_execution_prefixes(self) -> None:
         prefixes = [path.name.split("_", maxsplit=1)[0] for path in (ROOT / "sql").glob("*.sql")]
         self.assertTrue(all(prefix.isdigit() and len(prefix) == 2 for prefix in prefixes))
+
+    def test_power_bi_date_extracts_use_iso_date_values(self) -> None:
+        extracts = ROOT / "data" / "processed" / "powerbi"
+        for csv_file in extracts.glob("*.csv"):
+            with csv_file.open(encoding="utf-8", newline="") as handle:
+                rows = csv.DictReader(handle)
+                for row in rows:
+                    for column, value in row.items():
+                        if value and (column == "date" or column.endswith("_date")):
+                            with self.subTest(file=csv_file.name, column=column, value=value):
+                                self.assertRegex(value, r"^\d{4}-\d{2}-\d{2}$")
 
 
 if __name__ == "__main__":

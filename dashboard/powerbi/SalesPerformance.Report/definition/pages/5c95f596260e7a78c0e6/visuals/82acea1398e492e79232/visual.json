@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "90-Day Retention Rate"
                 }
               },
-              "queryRef": "Measures.90-Day Retention Rate",
+              "queryRef": "KpiMeasures.90-Day Retention Rate",
               "nativeQueryRef": "90-Day Retention Rate"
             },
             {
@@ -34,13 +34,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "Repeat Purchase Rate"
                 }
               },
-              "queryRef": "Measures.Repeat Purchase Rate",
+              "queryRef": "KpiMeasures.Repeat Purchase Rate",
               "nativeQueryRef": "Repeat Purchase Rate"
             },
             {
@@ -48,13 +48,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "90-Day Churn Rate"
                 }
               },
-              "queryRef": "Measures.90-Day Churn Rate",
+              "queryRef": "KpiMeasures.90-Day Churn Rate",
               "nativeQueryRef": "90-Day Churn Rate"
             },
             {
@@ -62,13 +62,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "Churned Customers 90-Day"
                 }
               },
-              "queryRef": "Measures.Churned Customers 90-Day",
+              "queryRef": "KpiMeasures.Churned Customers 90-Day",
               "nativeQueryRef": "Churned Customers 90-Day"
             }
           ]

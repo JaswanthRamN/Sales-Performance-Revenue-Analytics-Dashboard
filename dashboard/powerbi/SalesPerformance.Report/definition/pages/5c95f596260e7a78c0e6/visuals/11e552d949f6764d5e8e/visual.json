@@ -39,13 +39,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "90-Day Churn Rate"
                 }
               },
-              "queryRef": "Measures.90-Day Churn Rate",
+              "queryRef": "KpiMeasures.90-Day Churn Rate",
               "nativeQueryRef": "90-Day Churn Rate"
             }
           ]

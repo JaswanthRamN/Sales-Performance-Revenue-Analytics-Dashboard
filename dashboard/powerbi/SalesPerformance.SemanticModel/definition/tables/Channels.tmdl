@@ -1,17 +1,20 @@
 table Channels
+	lineageTag: 6032576d-fd92-4ad8-a67d-65e1079a84a6
 
-	column 'Channel'
+	column Channel
 		dataType: string
 		isKey
+		lineageTag: 05bc87c8-41ad-4b8c-9aa7-3836d71c8d7c
 		summarizeBy: none
 		sourceColumn: channel
 
 	partition Channels = m
 		mode: import
 		source =
-			let
-				Source = Csv.Document(File.Contents("C:\Users\abhig\Desktop\Jaswanth project\Sales-Performance-Revenue-Analytics-Dashboard\data\processed\powerbi\dim_channels.csv"), [Delimiter=",", Columns=1, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				Typed = Table.TransformColumnTypes(Headers, {{"channel", type text}}, "en-US")
-			in
-				Typed
+				let
+					Source = Csv.Document(File.Contents("C:\Users\abhig\Desktop\Jaswanth project\Sales-Performance-Revenue-Analytics-Dashboard\data\processed\powerbi\dim_channels.csv"), [Delimiter=",", Columns=1, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"channel", type text}}, "en-US")
+				in
+					Typed
+

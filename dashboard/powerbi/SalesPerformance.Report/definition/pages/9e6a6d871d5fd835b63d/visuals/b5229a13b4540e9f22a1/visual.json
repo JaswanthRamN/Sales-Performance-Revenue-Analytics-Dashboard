@@ -39,13 +39,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "Purchasing Customers"
                 }
               },
-              "queryRef": "Measures.Purchasing Customers",
+              "queryRef": "KpiMeasures.Purchasing Customers",
               "nativeQueryRef": "Purchasing Customers"
             },
             {
@@ -53,13 +53,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "Purchasing Customers PY"
                 }
               },
-              "queryRef": "Measures.Purchasing Customers PY",
+              "queryRef": "KpiMeasures.Purchasing Customers PY",
               "nativeQueryRef": "Purchasing Customers PY"
             }
           ]

@@ -39,13 +39,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "KpiMeasures"
                     }
                   },
                   "Property": "Revenue Before Refunds"
                 }
               },
-              "queryRef": "Measures.Revenue Before Refunds",
+              "queryRef": "KpiMeasures.Revenue Before Refunds",
               "nativeQueryRef": "Revenue Before Refunds"
             }
           ]
