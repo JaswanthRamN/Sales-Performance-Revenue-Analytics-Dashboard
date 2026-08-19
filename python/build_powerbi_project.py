@@ -391,6 +391,14 @@ def table_tmdl(
 
 def build_semantic_model() -> set[str]:
     TABLES_DIR.mkdir(parents=True, exist_ok=True)
+    # Power BI Desktop can add auto date/time tables to a PBIP while it is open.
+    # They are not part of this model (which has an explicit Date dimension), and
+    # stale variation-only tables make Desktop reject the project on the next
+    # open. Remove those generated artifacts before rebuilding the model.
+    for pattern in ("LocalDateTable_*.tmdl", "DateTableTemplate_*.tmdl"):
+        for generated_table in TABLES_DIR.glob(pattern):
+            generated_table.unlink()
+
     write_json(
         MODEL_DIR / ".platform",
         {

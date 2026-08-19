@@ -2,15 +2,6 @@ model Model
 	culture: en-US
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	sourceQueryCulture: en-US
-	dataAccessOptions
-		legacyRedirects
-		returnErrorValuesAsNull
-
-annotation PBI_QueryOrder = ["Date","Customers","Products","Channels","FactSales","FactRefunds","CohortRetention"]
-
-annotation __PBI_TimeIntelligenceEnabled = 1
-
-annotation PBI_ProTooling = ["DevMode"]
 
 ref table Date
 ref table Customers
@@ -20,8 +11,3 @@ ref table FactSales
 ref table FactRefunds
 ref table CohortRetention
 ref table KpiMeasures
-ref table DateTableTemplate_1298ac0a-59d0-4340-bdf2-2a2be1fb860c
-ref table LocalDateTable_644be2a7-570c-4cc5-a500-0369c4d8e9ce
-ref table LocalDateTable_92c8c08d-7afb-43dc-9948-da9caa956c26
-ref table LocalDateTable_336fb38b-c1f9-4add-8187-bb54053e7a18
-

@@ -1,90 +1,74 @@
 table FactSales
-	lineageTag: fe94ede4-568f-43bb-9619-4c408a1f50bc
 
 	column 'Order Item ID'
 		dataType: string
 		isHidden
 		isKey
-		lineageTag: cc8d471e-0525-496b-9fe7-e68cf4c8c184
 		summarizeBy: none
 		sourceColumn: order_item_id
 
 	column 'Order ID'
 		dataType: string
 		isHidden
-		lineageTag: dec9b359-9b40-44ce-b08d-79f11f2d0d46
 		summarizeBy: none
 		sourceColumn: order_id
 
 	column 'Order Date'
 		dataType: dateTime
 		isHidden
-		formatString: Long Date
-		lineageTag: b0db4b18-6b76-4955-9793-2cc7a10b58a8
 		summarizeBy: none
 		sourceColumn: order_date
-
-		annotation UnderlyingDateTimeDataType = Date
 
 	column 'Customer ID'
 		dataType: string
 		isHidden
-		lineageTag: 5bf152ca-937c-4a43-8daa-e966cec2163a
 		summarizeBy: none
 		sourceColumn: customer_id
 
 	column 'Product ID'
 		dataType: string
 		isHidden
-		lineageTag: 7d431a86-38d7-4ce3-8f2f-d9ef6c6968ce
 		summarizeBy: none
 		sourceColumn: product_id
 
-	column Channel
+	column 'Channel'
 		dataType: string
 		isHidden
-		lineageTag: ff5db10f-e126-4389-9e90-cfd97145c6ab
 		summarizeBy: none
 		sourceColumn: channel
 
-	column Quantity
+	column 'Quantity'
 		dataType: int64
-		lineageTag: bee612f9-6766-46fa-8bb6-eddc828adb55
 		summarizeBy: none
 		sourceColumn: quantity
 
 	column 'Line Revenue'
 		dataType: decimal
-		lineageTag: 86500c27-96cc-4d59-ac80-f72cb4715eec
 		summarizeBy: none
 		sourceColumn: line_revenue
 
 	column 'Allocated Order Discount'
 		dataType: decimal
-		lineageTag: 71a063f0-eaa2-4298-94d1-abe90b8ee2ba
 		summarizeBy: none
 		sourceColumn: allocated_order_discount
 
-	column COGS
+	column 'COGS'
 		dataType: decimal
 		isHidden
-		lineageTag: 16ddddec-daae-4adc-8ede-e381c6c87609
 		summarizeBy: none
 		sourceColumn: cogs
 
 	column 'Gross Profit Before Adjustments'
 		dataType: decimal
-		lineageTag: 5d50d3ec-1c7d-47b8-83c6-8c221ca4e40e
 		summarizeBy: none
 		sourceColumn: gross_profit_before_adjustments
 
 	partition FactSales = m
 		mode: import
 		source =
-				let
-					Source = Csv.Document(File.Contents("C:\Users\abhig\Desktop\Jaswanth project\Sales-Performance-Revenue-Analytics-Dashboard\data\processed\powerbi\fact_sales.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-					Typed = Table.TransformColumnTypes(Headers, {{"order_item_id", type text}, {"order_id", type text}, {"order_date", type date}, {"customer_id", type text}, {"product_id", type text}, {"channel", type text}, {"quantity", Int64.Type}, {"line_revenue", Currency.Type}, {"allocated_order_discount", Currency.Type}, {"cogs", Currency.Type}, {"gross_profit_before_adjustments", Currency.Type}}, "en-US")
-				in
-					Typed
-
+			let
+				Source = Csv.Document(File.Contents("C:\Users\abhig\Desktop\Jaswanth project\Sales-Performance-Revenue-Analytics-Dashboard\data\processed\powerbi\fact_sales.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"order_item_id", type text}, {"order_id", type text}, {"order_date", type date}, {"customer_id", type text}, {"product_id", type text}, {"channel", type text}, {"quantity", Int64.Type}, {"line_revenue", Currency.Type}, {"allocated_order_discount", Currency.Type}, {"cogs", Currency.Type}, {"gross_profit_before_adjustments", Currency.Type}}, "en-US")
+			in
+				Typed

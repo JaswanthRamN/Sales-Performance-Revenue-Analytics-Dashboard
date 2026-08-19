@@ -1,47 +1,39 @@
 relationship 'Sales Date'
 	fromColumn: FactSales.'Order Date'
 	toColumn: Date.Date
+	crossFilteringBehavior: oneDirection
 
 relationship 'Refund Date'
 	fromColumn: FactRefunds.'Return Date'
 	toColumn: Date.Date
+	crossFilteringBehavior: oneDirection
 
 relationship 'Sales Customer'
 	fromColumn: FactSales.'Customer ID'
 	toColumn: Customers.'Customer ID'
+	crossFilteringBehavior: oneDirection
 
 relationship 'Refund Customer'
 	fromColumn: FactRefunds.'Customer ID'
 	toColumn: Customers.'Customer ID'
+	crossFilteringBehavior: oneDirection
 
 relationship 'Sales Product'
 	fromColumn: FactSales.'Product ID'
 	toColumn: Products.'Product ID'
+	crossFilteringBehavior: oneDirection
 
 relationship 'Refund Product'
 	fromColumn: FactRefunds.'Product ID'
 	toColumn: Products.'Product ID'
+	crossFilteringBehavior: oneDirection
 
 relationship 'Sales Channel'
 	fromColumn: FactSales.Channel
 	toColumn: Channels.Channel
+	crossFilteringBehavior: oneDirection
 
 relationship 'Refund Channel'
 	fromColumn: FactRefunds.Channel
 	toColumn: Channels.Channel
-
-relationship cac74c9f-ac5f-4875-8653-6663c5fb0502
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Customers.'Registration Date'
-	toColumn: LocalDateTable_644be2a7-570c-4cc5-a500-0369c4d8e9ce.Date
-
-relationship a983cb3a-c5d0-4406-ba0e-a34d39256904
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Customers.'First Purchase Date'
-	toColumn: LocalDateTable_92c8c08d-7afb-43dc-9948-da9caa956c26.Date
-
-relationship 36b2659d-e705-4f7f-8f9b-84cb3e90539a
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Customers.'Last Purchase Date'
-	toColumn: LocalDateTable_336fb38b-c1f9-4add-8187-bb54053e7a18.Date
-
+	crossFilteringBehavior: oneDirection

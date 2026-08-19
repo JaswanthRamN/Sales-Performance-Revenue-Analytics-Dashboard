@@ -37,6 +37,14 @@ class ProjectContractTests(unittest.TestCase):
         self.assertIn("ref table KpiMeasures", model)
         self.assertNotIn("ref table Measures", model)
 
+    def test_power_bi_has_no_orphaned_auto_date_tables(self) -> None:
+        tables = ROOT / "dashboard" / "powerbi" / "SalesPerformance.SemanticModel" / "definition" / "tables"
+        generated_tables = [
+            *tables.glob("LocalDateTable_*.tmdl"),
+            *tables.glob("DateTableTemplate_*.tmdl"),
+        ]
+        self.assertEqual([], generated_tables)
+
     def test_sql_scripts_use_numeric_execution_prefixes(self) -> None:
         prefixes = [path.name.split("_", maxsplit=1)[0] for path in (ROOT / "sql").glob("*.sql")]
         self.assertTrue(all(prefix.isdigit() and len(prefix) == 2 for prefix in prefixes))

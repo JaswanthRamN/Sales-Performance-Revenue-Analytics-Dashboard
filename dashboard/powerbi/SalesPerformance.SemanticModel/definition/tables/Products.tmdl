@@ -1,71 +1,60 @@
 table Products
-	lineageTag: de787113-7169-4e18-ad31-4fd9e2759205
 
 	column 'Product ID'
 		dataType: string
 		isHidden
 		isKey
-		lineageTag: ba2acd88-7d54-410f-afa3-a4069ff8422c
 		summarizeBy: none
 		sourceColumn: product_id
 
 	column 'Product Name'
 		dataType: string
-		lineageTag: ae487632-8757-4de1-b715-2c9d94353626
 		summarizeBy: none
 		sourceColumn: product_name
 
-	column Category
+	column 'Category'
 		dataType: string
-		lineageTag: c83a8f33-f9ea-4215-b511-133de04580bb
 		summarizeBy: none
 		sourceColumn: category
 
-	column Subcategory
+	column 'Subcategory'
 		dataType: string
-		lineageTag: c17746ce-2d54-4c57-b77b-589ce4205228
 		summarizeBy: none
 		sourceColumn: subcategory
 
-	column Brand
+	column 'Brand'
 		dataType: string
-		lineageTag: 974d3413-846f-4c33-b469-6577928972e9
 		summarizeBy: none
 		sourceColumn: brand
 
 	column 'Unit Price'
 		dataType: decimal
-		lineageTag: b2a211b9-39ce-41f8-9c09-892fdb6bf181
 		summarizeBy: none
 		sourceColumn: unit_price
 
 	column 'Unit Cost'
 		dataType: decimal
 		isHidden
-		lineageTag: 0d3b96a9-17f0-4c05-aea8-ec8b992b1bb8
 		summarizeBy: none
 		sourceColumn: unit_cost
 
 	column 'Stock Quantity'
 		dataType: int64
-		lineageTag: 657d6a16-62fe-4a4e-9a93-5ddbae1edc17
 		summarizeBy: none
 		sourceColumn: stock_quantity
 
 	column 'Is Active'
 		dataType: int64
 		isHidden
-		lineageTag: eee2ce22-3cbf-411e-a612-9b728f68669a
 		summarizeBy: none
 		sourceColumn: is_active
 
 	partition Products = m
 		mode: import
 		source =
-				let
-					Source = Csv.Document(File.Contents("C:\Users\abhig\Desktop\Jaswanth project\Sales-Performance-Revenue-Analytics-Dashboard\data\processed\powerbi\dim_products.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-					Typed = Table.TransformColumnTypes(Headers, {{"product_id", type text}, {"product_name", type text}, {"category", type text}, {"subcategory", type text}, {"brand", type text}, {"unit_price", Currency.Type}, {"unit_cost", Currency.Type}, {"stock_quantity", Int64.Type}, {"is_active", Int64.Type}}, "en-US")
-				in
-					Typed
-
+			let
+				Source = Csv.Document(File.Contents("C:\Users\abhig\Desktop\Jaswanth project\Sales-Performance-Revenue-Analytics-Dashboard\data\processed\powerbi\dim_products.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"product_id", type text}, {"product_name", type text}, {"category", type text}, {"subcategory", type text}, {"brand", type text}, {"unit_price", Currency.Type}, {"unit_cost", Currency.Type}, {"stock_quantity", Int64.Type}, {"is_active", Int64.Type}}, "en-US")
+			in
+				Typed

@@ -1,43 +1,36 @@
 table CohortRetention
-	lineageTag: 7b2cf24d-c581-4de8-a91f-0ebda4bd188f
 
 	column 'Cohort Month'
 		dataType: string
-		lineageTag: e4e2e76e-be80-416e-a0f5-576b71917340
 		summarizeBy: none
 		sourceColumn: cohort_month
 
 	column 'Months Since First Purchase'
 		dataType: int64
-		lineageTag: 95e1af27-9e6b-4483-9c5a-5fe88a1afe11
 		summarizeBy: none
 		sourceColumn: period
 
-	column Customers
+	column 'Customers'
 		dataType: int64
-		lineageTag: 37aeed58-ffc1-40e6-bc93-860221f22208
 		summarizeBy: none
 		sourceColumn: customers
 
 	column 'Cohort Size'
 		dataType: int64
-		lineageTag: e35108c3-2135-4c5f-ba1a-36cc6815bda4
 		summarizeBy: none
 		sourceColumn: cohort_size
 
 	column 'Retention Pct'
 		dataType: double
-		lineageTag: 0bb0b7c1-7e0f-474d-a194-0903f20b2c53
 		summarizeBy: none
 		sourceColumn: retention_pct
 
 	partition CohortRetention = m
 		mode: import
 		source =
-				let
-					Source = Csv.Document(File.Contents("C:\Users\abhig\Desktop\Jaswanth project\Sales-Performance-Revenue-Analytics-Dashboard\data\processed\powerbi\cohort_retention.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-					Typed = Table.TransformColumnTypes(Headers, {{"cohort_month", type text}, {"period", Int64.Type}, {"customers", Int64.Type}, {"cohort_size", Int64.Type}, {"retention_pct", type number}}, "en-US")
-				in
-					Typed
-
+			let
+				Source = Csv.Document(File.Contents("C:\Users\abhig\Desktop\Jaswanth project\Sales-Performance-Revenue-Analytics-Dashboard\data\processed\powerbi\cohort_retention.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"cohort_month", type text}, {"period", Int64.Type}, {"customers", Int64.Type}, {"cohort_size", Int64.Type}, {"retention_pct", type number}}, "en-US")
+			in
+				Typed
