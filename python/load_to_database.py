@@ -21,12 +21,13 @@ Author: JaswanthRamN
 Date: 2026-07-21
 """
 
-import pandas as pd
+import argparse
 import os
 import sys
-import argparse
+from datetime import UTC, datetime
+
+import pandas as pd
 from sqlalchemy import create_engine, text
-from datetime import datetime
 
 # Fix console encoding for Windows
 if sys.platform == "win32":
@@ -254,7 +255,7 @@ def main():
     print("=" * 60)
     print(f"\n  Database:  {args.db}")
     print(f"  Source:    {PROCESSED_DIR}")
-    print(f"  Run at:    {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"  Run at:    {datetime.now(UTC).strftime('%Y-%m-%d %H:%M:%S')} UTC")
     
     # Create engine
     engine = get_engine(args.db)

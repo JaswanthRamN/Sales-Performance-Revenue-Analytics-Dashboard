@@ -14,10 +14,10 @@ import hashlib
 import json
 import shutil
 import sqlite3
+from collections.abc import Sequence
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from typing import Any, Iterable, Sequence
-
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DATABASE = ROOT / "data" / "sales_analytics.db"

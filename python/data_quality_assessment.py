@@ -2,8 +2,9 @@
 Data Quality Assessment - Analyze raw retail dataset for the Data Dictionary.
 """
 
-import pandas as pd
 import os
+
+import pandas as pd
 
 RAW_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "raw")
 
@@ -46,7 +47,7 @@ for name, df in datasets.items():
         null_count = df[col].isna().sum()
         null_pct = f"{(null_count / len(df)) * 100:.2f}%"
         unique = df[col].nunique()
-        print(f"  {col:<25} {str(df[col].dtype):<15} {non_null:<12} {null_count:<8} {null_pct:<8} {unique:<10}")
+        print(f"  {col:<25} {df[col].dtype!s:<15} {non_null:<12} {null_count:<8} {null_pct:<8} {unique:<10}")
 
 # ==============================================================================
 # 2. MISSING VALUES REPORT
@@ -188,7 +189,7 @@ for table, cols in cat_cols.items():
         vc = df[col].value_counts()
         for val, count in vc.items():
             pct = (count / len(df)) * 100
-            print(f"      {str(val):<30} {count:>8,}  ({pct:.1f}%)")
+            print(f"      {val!s:<30} {count:>8,}  ({pct:.1f}%)")
 
 # ==============================================================================
 # 7. DATE RANGE ANALYSIS
@@ -212,6 +213,6 @@ for table, cols in date_cols.items():
     for col in cols:
         dates = pd.to_datetime(df[col])
         span = (dates.max() - dates.min()).days
-        print(f"  {table:<20} {col:<25} {str(dates.min().date()):<15} {str(dates.max().date()):<15} {span}")
+        print(f"  {table:<20} {col:<25} {dates.min().date()!s:<15} {dates.max().date()!s:<15} {span}")
 
 print("\n\nData Quality Assessment Complete!")

@@ -20,12 +20,12 @@ Author: JaswanthRamN
 Date: 2026-07-20
 """
 
-import pandas as pd
-import numpy as np
 import os
 import re
-from datetime import datetime
+from datetime import UTC, datetime
 
+import numpy as np
+import pandas as pd
 
 # ==============================================================================
 # CONFIGURATION
@@ -374,7 +374,7 @@ def clean_orders(df, valid_customer_ids, valid_store_ids, valid_rep_ids):
     
     # --- Step 4: Remove future-dated orders ---
     before = len(df)
-    today = pd.Timestamp(datetime.now().date())
+    today = pd.Timestamp(datetime.now(UTC).date())
     df = df[df["order_date"] <= today]
     log_step("Remove future-dated orders", before, len(df))
     
@@ -511,7 +511,7 @@ def clean_order_items(df, valid_order_ids, valid_product_ids, product_prices):
     df["line_total"] = (df["unit_price"] * df["quantity"] - df["line_discount"]).round(2)
     # Ensure line_total is not negative after discount
     df["line_total"] = df["line_total"].clip(lower=0)
-    print(f"    Recalculated line_total = (unit_price × quantity) − line_discount")
+    print("    Recalculated line_total = (unit_price × quantity) − line_discount")
     
     print(f"\n    ✓ Order items cleaned: {initial_count:,} → {len(df):,} rows")
     return df.reset_index(drop=True)
@@ -566,7 +566,7 @@ def clean_returns(df, valid_order_ids, valid_item_ids, valid_customer_ids):
     # --- Step 4: Remove invalid return dates ---
     before = len(df)
     df = df.dropna(subset=["return_date"])
-    today = pd.Timestamp(datetime.now().date())
+    today = pd.Timestamp(datetime.now(UTC).date())
     df = df[df["return_date"] <= today]
     log_step("Remove invalid/future return dates", before, len(df))
     
@@ -604,7 +604,7 @@ def run_pipeline():
     print("=" * 60)
     print(f"\n  Source: {RAW_DIR}")
     print(f"  Output: {PROCESSED_DIR}")
-    print(f"  Run at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"  Run at: {datetime.now(UTC).strftime('%Y-%m-%d %H:%M:%S')} UTC")
     
     # Create output directory
     os.makedirs(PROCESSED_DIR, exist_ok=True)

@@ -18,12 +18,13 @@ Author: JaswanthRamN
 Date: 2026-07-28
 """
 
-import pandas as pd
-import numpy as np
+import argparse
 import os
 import sys
-import argparse
-from datetime import datetime, timedelta
+from datetime import UTC, datetime
+
+import numpy as np
+import pandas as pd
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -136,7 +137,7 @@ def analyze_churn(customers, orders):
     print(f"  {'Active Rate':<30} {active/total*100:.2f}%")
     
     # By segment
-    print(f"\n  Churn by Segment:")
+    print("\n  Churn by Segment:")
     segment_churn = churn_df.groupby("customer_segment").apply(
         lambda x: pd.Series({
             "total": len(x),
@@ -216,7 +217,7 @@ def analyze_retention(orders):
     avg_m3 = cohort_data[cohort_data["period"] == 3]["retention_pct"].mean()
     avg_m6 = cohort_data[cohort_data["period"] == 6]["retention_pct"].mean()
     
-    print(f"\n  Average Retention Rates:")
+    print("\n  Average Retention Rates:")
     print(f"    Month 1: {avg_m1:.1f}%")
     print(f"    Month 3: {avg_m3:.1f}%")
     print(f"    Month 6: {avg_m6:.1f}%")
@@ -278,7 +279,7 @@ def analyze_repeat_rate(orders, customers):
     print(f"  {'Avg Orders per Buyer':<35} {customer_freq['order_count'].mean():.2f}")
     
     # By segment
-    print(f"\n  Repeat Rate by Segment:")
+    print("\n  Repeat Rate by Segment:")
     seg_repeat = customer_freq.groupby("customer_segment").apply(
         lambda x: pd.Series({
             "buyers": len(x),
@@ -338,7 +339,7 @@ def analyze_conversion(customers, orders):
     print(f"  {'Conversion Rate':<35} {total_converted/total_registered*100:.2f}%")
     
     # By segment
-    print(f"\n  Conversion by Segment:")
+    print("\n  Conversion by Segment:")
     customers["converted"] = customers["customer_id"].isin(converted_ids).astype(int)
     seg_conv = customers.groupby("customer_segment").agg(
         registered=("customer_id", "count"),
@@ -481,7 +482,7 @@ def main():
     print("  CUSTOMER ANALYTICS")
     print("  Sales Performance & Revenue Analytics Dashboard")
     print("=" * 60)
-    print(f"  Run at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"  Run at: {datetime.now(UTC).strftime('%Y-%m-%d %H:%M:%S')} UTC")
     
     # Load data
     customers, orders, order_items = load_data()
@@ -490,9 +491,9 @@ def main():
     
     # Run analyses
     churn_df = analyze_churn(customers, orders)
-    cohort_data, retention_pivot = analyze_retention(orders)
-    freq_df, freq_dist = analyze_repeat_rate(orders, customers)
-    conversion_df = analyze_conversion(customers, orders)
+    cohort_data, _retention_pivot = analyze_retention(orders)
+    freq_df, _freq_dist = analyze_repeat_rate(orders, customers)
+    analyze_conversion(customers, orders)
     rfm_df, rfm_summary = analyze_rfm(customers, orders, order_items)
     
     # Save outputs for Power BI
@@ -506,11 +507,11 @@ def main():
     print("  OUTPUT FILES SAVED")
     print("=" * 60)
     print(f"  Directory: {OUTPUT_DIR}")
-    print(f"    - customer_churn.csv")
-    print(f"    - cohort_retention.csv")
-    print(f"    - customer_frequency.csv")
-    print(f"    - rfm_segmentation.csv")
-    print(f"    - rfm_summary.csv")
+    print("    - customer_churn.csv")
+    print("    - cohort_retention.csv")
+    print("    - customer_frequency.csv")
+    print("    - rfm_segmentation.csv")
+    print("    - rfm_summary.csv")
     print(f"\n{'=' * 60}")
     print("  ANALYSIS COMPLETE")
     print(f"{'=' * 60}\n")

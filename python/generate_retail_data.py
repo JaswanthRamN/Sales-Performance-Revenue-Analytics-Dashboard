@@ -3,12 +3,13 @@ Generate Retail Dataset for Sales Performance & Revenue Analytics Dashboard.
 Creates realistic synthetic data aligned with the Business Requirements Document.
 """
 
-import pandas as pd
-import numpy as np
-from datetime import datetime, timedelta
 import os
 import random
 import string
+from datetime import UTC, datetime, timedelta
+
+import numpy as np
+import pandas as pd
 
 # Set seed for reproducibility
 np.random.seed(42)
@@ -85,7 +86,7 @@ for i in range(1, NUM_CUSTOMERS + 1):
     city = np.random.choice(cities_by_state.get(state, ["Unknown"]))
     segment = np.random.choice(customer_segments, p=segment_weights)
     
-    reg_date = datetime(2023, 1, 1) + timedelta(days=np.random.randint(0, 1095))
+    reg_date = datetime(2023, 1, 1, tzinfo=UTC) + timedelta(days=np.random.randint(0, 1095))
     
     customers.append({
         "customer_id": f"CUST-{i:05d}",
@@ -194,7 +195,7 @@ for i in range(1, NUM_STORES + 1):
         "region": region,
         "state": state,
         "city": city,
-        "opening_date": (datetime(2018, 1, 1) + timedelta(days=np.random.randint(0, 2000))).strftime("%Y-%m-%d"),
+        "opening_date": (datetime(2018, 1, 1, tzinfo=UTC) + timedelta(days=np.random.randint(0, 2000))).strftime("%Y-%m-%d"),
         "square_footage": np.random.randint(1500, 15000),
         "is_active": np.random.choice([1, 0], p=[0.90, 0.10])
     })
@@ -213,7 +214,7 @@ NUM_SALES_REPS = 80
 sales_reps = []
 for i in range(1, NUM_SALES_REPS + 1):
     region = np.random.choice(regions)
-    hire_date = datetime(2019, 1, 1) + timedelta(days=np.random.randint(0, 2000))
+    hire_date = datetime(2019, 1, 1, tzinfo=UTC) + timedelta(days=np.random.randint(0, 2000))
     
     # Quarterly quota between $50K and $300K
     quarterly_quota = round(np.random.uniform(50000, 300000), 2)
@@ -252,7 +253,7 @@ status_weights = [0.65, 0.12, 0.08, 0.08, 0.07]
 
 orders = []
 for i in range(1, NUM_ORDERS + 1):
-    order_date = datetime(2023, 1, 1) + timedelta(
+    order_date = datetime(2023, 1, 1, tzinfo=UTC) + timedelta(
         days=np.random.randint(0, 912)  # ~2.5 years of data through mid-2025
     )
     
@@ -357,7 +358,7 @@ returns = []
 return_counter = 0
 for order in returned_orders + additional_returns:
     return_counter += 1
-    order_date = datetime.strptime(order["order_date"], "%Y-%m-%d")
+    order_date = datetime.strptime(order["order_date"], "%Y-%m-%d").replace(tzinfo=UTC)
     return_date = order_date + timedelta(days=np.random.randint(3, 45))
     
     # Get items from this order
@@ -423,9 +424,9 @@ dup_orders = df_orders.sample(50).copy()
 df_orders_final = pd.concat([df_orders, dup_orders], ignore_index=True)
 df_orders_final.to_csv(os.path.join(RAW_DIR, "orders.csv"), index=False)
 
-print(f"  -> Added 20 duplicate customer records (same email, different ID)")
-print(f"  -> Added 50 exact duplicate order records")
-print(f"\nFinal row counts:")
+print("  -> Added 20 duplicate customer records (same email, different ID)")
+print("  -> Added 50 exact duplicate order records")
+print("\nFinal row counts:")
 print(f"  customers.csv: {len(df_customers_final)}")
 print(f"  orders.csv: {len(df_orders_final)}")
 print("\nDone!")
