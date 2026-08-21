@@ -82,7 +82,9 @@ Review [data lineage and release controls](docs/Data_Lineage.md) and the [KPI re
 
 ## Portfolio visuals
 
-After final Power BI Desktop refresh and UAT, add the recommended report screenshots under [assets/screenshots](assets/screenshots/README.md). This makes the dashboard immediately reviewable by recruiters and stakeholders without requiring Power BI Desktop.
+The report was refreshed and visually reviewed in Power BI Desktop. Portfolio-ready captures for all five pages are available under [assets/screenshots](assets/screenshots/README.md).
+
+![Sales Performance Executive Overview](assets/screenshots/executive-overview.png)
 
 ## Validation
 
@@ -92,13 +94,13 @@ Run the lightweight structural checks with:
 .\scripts\validate_project.ps1
 ```
 
-This validates Python syntax and the Power BI project metadata. Open and refresh the report in Power BI Desktop for final visual and data-refresh verification.
+This validates Python syntax and the Power BI project metadata. The checked-in screenshots provide the latest visual-refresh evidence; repeat the Desktop refresh after changing data or model definitions.
 
 ## Limitations
 
 - Source and processed datasets are generated artifacts and are intentionally excluded from Git.
 - The PBIP uses generated absolute CSV paths; rebuild after moving the repository.
-- Power BI Desktop rendering and refresh must be validated locally.
+- Azure Maps requires a signed-in Power BI Desktop session. The remaining Regional Performance visuals render without sign-in.
 
 ## License
 

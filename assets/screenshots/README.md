@@ -1,6 +1,6 @@
 # Dashboard screenshots
 
-Add PNG screenshots after completing Power BI Desktop refresh and UAT. Recommended files:
+These PNGs were captured after a Power BI Desktop refresh and visual QA using the full reporting period from January 2023 through December 2025:
 
 - `executive-overview.png`
 - `customer-overview.png`
@@ -8,4 +8,4 @@ Add PNG screenshots after completing Power BI Desktop refresh and UAT. Recommend
 - `product-performance.png`
 - `regional-performance.png`
 
-Capture at 16:9, remove sensitive desktop UI, and use the same filtered reporting period shown in the final report. Link the Executive Overview image from the root README once available.
+The captures use a consistent 16:9 crop and exclude desktop and Power BI editing UI. Executive, Customer, Retention, and Product visuals render successfully. The Regional page's Azure Maps visual displays Power BI's sign-in requirement when Desktop is not authenticated; its KPI and regional/state charts render normally.
