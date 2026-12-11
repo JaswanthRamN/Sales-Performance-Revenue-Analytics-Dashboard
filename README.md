@@ -1,5 +1,7 @@
 # Sales Performance & Revenue Analytics Dashboard
 
+[![Validate project](https://github.com/JaswanthRamN/Sales-Performance-Revenue-Analytics-Dashboard/actions/workflows/validate.yml/badge.svg)](https://github.com/JaswanthRamN/Sales-Performance-Revenue-Analytics-Dashboard/actions/workflows/validate.yml)
+
 An end-to-end retail analytics portfolio project that converts synthetic sales data into governed datasets, SQL analysis, customer insights, and a five-page Power BI report.
 
 ## What this project delivers
