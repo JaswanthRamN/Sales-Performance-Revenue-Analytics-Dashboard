@@ -112,7 +112,7 @@ The data profiling documentation identifies duplicate orders, orphan customer re
 
 ## 6. Dashboard Solution
 
-The implemented Power BI Project is available at [SalesPerformance.pbip](</C:/Users/abhig/Desktop/Jaswanth project/Sales-Performance-Revenue-Analytics-Dashboard/dashboard/powerbi/SalesPerformance.pbip>).
+The implemented Power BI Project is available at [SalesPerformance.pbip](../dashboard/powerbi/SalesPerformance.pbip).
 
 ### Implemented pages
 
@@ -178,8 +178,8 @@ The immediate business priority is to convert improved margin quality into susta
 
 ## Appendix: Project Deliverables
 
-- [Power BI Project README](</C:/Users/abhig/Desktop/Jaswanth project/Sales-Performance-Revenue-Analytics-Dashboard/dashboard/powerbi/README.md>)
-- [Executive Dashboard Specification](</C:/Users/abhig/Desktop/Jaswanth project/Sales-Performance-Revenue-Analytics-Dashboard/dashboard/Executive_Dashboard_Specification.md>)
-- [Customer Insights Specification](</C:/Users/abhig/Desktop/Jaswanth project/Sales-Performance-Revenue-Analytics-Dashboard/dashboard/Customer_Insights_Dashboard_Specification.md>)
-- [Product and Regional Specification](</C:/Users/abhig/Desktop/Jaswanth project/Sales-Performance-Revenue-Analytics-Dashboard/dashboard/Product_Regional_Performance_Dashboard_Specification.md>)
-- [PBIP Builder](</C:/Users/abhig/Desktop/Jaswanth project/Sales-Performance-Revenue-Analytics-Dashboard/python/build_powerbi_project.py>)
+- [Power BI Project README](../dashboard/powerbi/README.md)
+- [Executive Dashboard Specification](../dashboard/Executive_Dashboard_Specification.md)
+- [Customer Insights Specification](../dashboard/Customer_Insights_Dashboard_Specification.md)
+- [Product and Regional Specification](../dashboard/Product_Regional_Performance_Dashboard_Specification.md)
+- [PBIP Builder](../python/build_powerbi_project.py)

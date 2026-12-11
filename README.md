@@ -67,6 +67,18 @@ python python/build_powerbi_project.py
 
 Open [SalesPerformance.pbip](dashboard/powerbi/SalesPerformance.pbip) in Power BI Desktop. If the repository was moved or cloned to a different location, rebuild it first with `python python/build_powerbi_project.py` so the generated CSV paths are updated.
 
+## Key findings
+
+From the synthetic retail dataset, Jan–Jun 2025 vs. Jan–Jun 2024 (illustrative, not a real retailer). Full detail in the [final project report](docs/Final_Project_Report.md).
+
+- **Profit quality improved.** Net revenue grew 1.6% to $8.64M while gross profit grew 3.2% to $3.80M, lifting gross margin 0.7 points to 44.0%. Lower refunds (about $36.9K less) helped.
+- **Momentum faded in Q2.** Monthly net revenue fell from $1.62M in January to $1.32M in June, with declines in April, May and June.
+- **Revenue is concentrated.** Electronics and Home & Kitchen make up about 70% of gross revenue; Online is the largest channel at 45.6%.
+- **Clothing is the margin leader** at 50.1% pre-adjustment margin, above the portfolio average.
+- **Retention is the biggest risk.** Purchasing customers grew only 0.3%, and the 90-day churn snapshot flags 1,869 of 4,506 customers (41.5%).
+
+**Recommended next steps:** a second-half revenue recovery plan, a win-back program at 60/75/90 days since last purchase prioritized by RFM segment, discount guardrails in the two largest categories, and refund rate added to the monthly executive review.
+
 ## Report pages and KPIs
 
 | Page | Focus |
